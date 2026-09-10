@@ -124,7 +124,7 @@ export default function Nav() {
         gsap.set(overlayRef.current, {
           clipPath: "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)",
         });
-        gsap.set(overlayContentRef.current, { yPercent: -50 });
+        gsap.set(overlayContentRef.current, { yPercent: -50, y: 0 });
         gsap.set(labelTrackRef.current, { yPercent: 0 });
         finish();
         return;
@@ -144,7 +144,7 @@ export default function Nav() {
         )
         .to(
           overlayContentRef.current,
-          { yPercent: -50, duration: 1, ease: EASE.inOutExpo },
+          { yPercent: -50, y: 0, duration: 1, ease: EASE.inOutExpo },
           "<",
         )
         .to(
@@ -180,7 +180,7 @@ export default function Nav() {
       gsap.set(overlayRef.current, {
         clipPath: "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)",
       });
-      gsap.set(overlayContentRef.current, { yPercent: 0 });
+      gsap.set(overlayContentRef.current, { yPercent: 0, y: 0 });
       gsap.set(labelTrackRef.current, { yPercent: -50 });
       gsap.set(mediaRef.current, { opacity: 1 });
       gsap.set(lines, { y: "0%" });
@@ -208,7 +208,7 @@ export default function Nav() {
       )
       .to(
         overlayContentRef.current,
-        { yPercent: 0, duration: 1, ease: EASE.inOutExpo },
+        { yPercent: 0, y: 0, duration: 1, ease: EASE.inOutExpo },
         0,
       )
       .to(
