@@ -1,6 +1,108 @@
 @import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
 
-@theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+/* Tailwind v4 configuration. The existing variables in tokens.css remain
+   the single source of truth; these aliases only expose them as utilities. */
+@source "../";
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-sunk: var(--paper-sunk);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-minium: var(--minium);
+  --color-minium-deep: var(--minium-deep);
+  --color-primary-ink: var(--text-primary);
+  --color-secondary-ink: var(--text-secondary);
+  --color-tertiary-ink: var(--text-tertiary);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-inverse-primary: var(--inv-text-primary);
+  --color-inverse-secondary: var(--inv-text-secondary);
+  --color-inverse-tertiary: var(--inv-text-tertiary);
+  --color-inverse-rule: var(--inv-rule);
+
+  --font-site-display: var(--font-display);
+  --font-site-accent: var(--font-accent);
+  --font-site-mono: var(--font-mono);
+  --font-system: system-ui, sans-serif;
+
+  --text-site-mega: var(--fs-mega);
+  --text-site-display: var(--fs-display);
+  --text-site-title: var(--fs-title);
+  --text-site-lead: var(--fs-lead);
+  --text-site-body-lg: var(--fs-body-lg);
+  --text-site-body: var(--fs-body);
+  --text-site-small: var(--fs-small);
+  --text-site-micro: var(--fs-micro);
+
+  --tracking-site-mega: var(--track-mega);
+  --tracking-site-display: var(--track-display);
+  --tracking-site-title: var(--track-title);
+  --tracking-site-body: var(--track-body);
+  --tracking-site-caps: var(--track-caps);
+
+  --leading-site-mega: var(--lead-mega);
+  --leading-site-display: var(--lead-display);
+  --leading-site-title: var(--lead-title);
+  --leading-site-body: var(--lead-body);
+  --leading-site-relaxed: var(--lead-relaxed);
+
+  --spacing-s1: var(--s-1);
+  --spacing-s2: var(--s-2);
+  --spacing-s3: var(--s-3);
+  --spacing-s4: var(--s-4);
+  --spacing-s5: var(--s-5);
+  --spacing-s6: var(--s-6);
+  --spacing-s7: var(--s-7);
+  --spacing-s8: var(--s-8);
+  --spacing-s9: var(--s-9);
+  --spacing-s10: var(--s-10);
+  --spacing-section: var(--section-y);
+  --spacing-gutter: var(--gutter);
+
+  /* Match the original media queries exactly (544, 768 and 992px at the
+     unchanged 16px root size), rather than Tailwind's default lg value. */
+  --breakpoint-narrow: 34rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 62rem;
+
+  --ease-site-out-expo: var(--ease-out-expo);
+  --ease-site-out-quart: var(--ease-out-quart);
+  --ease-site-out-quint: var(--ease-out-quint);
+  --ease-site-in-out-expo: var(--ease-in-out-expo);
+  --ease-site-in-quart: var(--ease-in-quart);
+
+  --shadow-peek: 0 34px 70px -34px rgba(20, 17, 15, 0.5);
+  --shadow-mobile: 0 32px 54px -32px rgba(0, 0, 0, 0.72);
+
+  --animate-status-pulse: pulse 2.4s var(--ease-out-quart) infinite;
 }
+
+/* Archivo's width axis is part of the visual system, not a generic font
+   stretch. Keeping it as a Tailwind utility preserves the exact axis values. */
+@utility wdth-wide {
+  font-variation-settings: "wdth" var(--wdth-wide);
+}
+
+@utility wdth-normal {
+  font-variation-settings: "wdth" var(--wdth-normal);
+}
+
+@utility wdth-narrow {
+  font-variation-settings: "wdth" var(--wdth-narrow);
+}
+
+@utility wdth-reset {
+  font-variation-settings: normal;
+}
+
+@custom-variant short-screen (@media (min-width: 48em) and (max-height: 46em));
+@custom-variant fine (@media (hover: hover) and (pointer: fine));
+@custom-variant hover-none (@media (hover: none));
+@custom-variant pointer-coarse (@media (pointer: coarse));
+@custom-variant mobile (@media (max-width: 47.99em));
+@custom-variant tablet-down (@media (max-width: 61.99em));
+@custom-variant narrow-down (@media (max-width: 34em));

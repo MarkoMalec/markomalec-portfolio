@@ -1,0 +1,18 @@
+# Marko Malec — Web Developer
+
+> Portfolio of Marko Malec, a web developer in Zagreb building fast, accessible interfaces and digital products.
+
+## Main pages
+
+- [Home and selected work](https://markomalec.com/)
+- [Muha Balboa case study](https://markomalec.com/work/muha-balboa)
+- [BeBest Energy case study](https://markomalec.com/work/bebest-energy)
+- [Kadar case study](https://markomalec.com/work/kadar)
+- [Tellus case study](https://markomalec.com/work/tellus)
+- [Portfolio case study](https://markomalec.com/work/portfolio)
+
+## Contact
+
+- [Email Marko Malec](mailto:info@markomalec.com)
+- [GitHub](https://github.com/markomalec)
+- [LinkedIn](https://www.linkedin.com/in/markomalec)

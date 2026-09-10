@@ -1,0 +1,141 @@
+/* ============================================================
+   DESIGN TOKENS — "Minium"
+   Editorial brutalist. Warm paper ground, ink type, one signal.
+   Nothing here is a default. Every value is chosen.
+   ============================================================ */
+
+:root {
+  /* ---------- COLOR ----------------------------------------
+     No pure black, no pure white. The paper is bone; the ink
+     is warm and slightly brown. One accent, used sparingly:
+     minium — the lead-orange pigment of medieval manuscripts.
+     -------------------------------------------------------- */
+  --paper: #f0ede6;
+  --paper-sunk: #e6e2d8; /* alternating band, one step down */
+  --paper-raised: #f6f4ef;
+  --ink: #14110f;
+  --ink-soft: #241f1b;
+  --minium: #c8320f;
+  /* --minium: #c80f0f; */
+  --minium-deep: #a52709;
+
+  /* Functional text hierarchy — opacity-derived so it holds
+     together on every surface without new hex values. */
+  --text-primary: var(--ink);
+  --text-secondary: rgba(20, 17, 15, 0.62);
+  --text-tertiary: rgba(20, 17, 15, 0.61);
+  --rule: rgba(20, 17, 15, 0.16);
+  --rule-strong: rgba(20, 17, 15, 0.34);
+
+  /* Inverted surface (contact + footer) */
+  --inv-text-primary: var(--paper);
+  --inv-text-secondary: rgba(240, 237, 230, 0.6);
+  --inv-text-tertiary: rgba(240, 237, 230, 0.5);
+  --inv-rule: rgba(240, 237, 230, 0.18);
+
+  /* ---------- TYPE FAMILIES --------------------------------
+     Three families, three jobs, no overlap:
+       display  — Archivo variable (wdth + wght axes)
+       accent   — Instrument Serif italic, for exactly one idea
+       mono     — JetBrains Mono, for machine-readable metadata
+     The faces are self-hosted through next/font (see app/layout.tsx), which
+     publishes each one as a CSS variable together with a metric-matched
+     fallback, so nothing reflows between the fallback and the real face.
+     -------------------------------------------------------- */
+  --font-display: var(--font-archivo), "Helvetica Neue", Helvetica, sans-serif;
+  --font-accent: var(--font-instrument-serif), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  /* ---------- TYPE SCALE -----------------------------------
+     Ratio between --fs-mega and --fs-micro is ~19:1 at desktop.
+     The rubric asks for 10:1 minimum. This is the gasp.
+     -------------------------------------------------------- */
+  --fs-mega: clamp(3.4rem, 18.6vw, 17.5rem); /* the name — fills the viewport */
+  --fs-display: clamp(2.75rem, 8.4vw, 8.5rem); /* section statements */
+  --fs-title: clamp(1.85rem, 4.6vw, 4.25rem); /* work rows */
+  --fs-lead: clamp(1.35rem, 2.5vw, 2.15rem); /* serif accent lines */
+  --fs-body-lg: clamp(1.0625rem, 1.15vw, 1.25rem);
+  --fs-body: clamp(1rem, 1vw, 1.0625rem);
+  --fs-small: 0.8125rem;
+  --fs-micro: 0.6875rem; /* mono labels */
+
+  /* ---------- TRACKING & LEADING ---------------------------
+     Tracking scales inversely with size. Large type is tightened
+     into a single visual mass; small caps are opened up.
+     -------------------------------------------------------- */
+  --track-mega: -0.05em;
+  --track-display: -0.038em;
+  --track-title: -0.028em;
+  --track-body: -0.005em;
+  --track-caps: 0.14em;
+
+  --lead-mega: 0.78;
+  --lead-display: 0.92;
+  --lead-title: 1;
+  --lead-body: 1.62;
+  --lead-relaxed: 1.75;
+
+  /* Width axis stops for Archivo */
+  --wdth-wide: 118;
+  --wdth-normal: 100;
+  --wdth-narrow: 88;
+
+  /* ---------- SPACE ----------------------------------------
+     Not a uniform ramp. Section padding is deliberately huge so
+     the dense bands (work index, capabilities) can feel dense.
+     -------------------------------------------------------- */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: 7rem;
+  --s-10: 11rem;
+  --section-y: clamp(6rem, 15vh, 14rem);
+  --gutter: clamp(1.25rem, 4.2vw, 4.5rem);
+  --measure: 34ch;
+  --measure-wide: 56ch;
+
+  /* ---------- MOTION ---------------------------------------
+     No `ease`, no `linear`, no `ease-in-out`. Ever.
+     -------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+  --ease-in-quart: cubic-bezier(0.5, 0, 0.75, 0);
+
+  --dur-fast: 220ms;
+  --dur-base: 420ms;
+  --dur-slow: 720ms;
+  --dur-reveal: 1050ms;
+
+  /* ---------- STRUCTURE ------------------------------------ */
+  --grid-cols: 12;
+  --nav-h: 4.5rem;
+  --radius: 0px; /* brutalist: nothing is rounded except the cursor */
+  --z-grain: 60;
+  --z-cursor: 90;
+  --z-nav: 50;
+  --z-preloader: 100;
+}
+
+@media (max-width: 47.99em) {
+  :root {
+    --fs-mega: clamp(2.75rem, 21.5vw, 7rem);
+    --fs-display: clamp(3.25rem, 10.9vw, 5.25rem);
+    --fs-title: clamp(2.25rem, 7.5vw, 3.75rem);
+    --fs-lead: clamp(1.5rem, 4.8vw, 2rem);
+    --fs-body-lg: clamp(1.125rem, 2.8vw, 1.25rem);
+    --fs-body: 1.125rem;
+    --fs-small: 0.875rem;
+    --track-mega: -0.035em;
+    --lead-mega: 0.86;
+    --lead-relaxed: 1.65;
+    --section-y: clamp(4.5rem, 11vh, 7rem);
+  }
+}

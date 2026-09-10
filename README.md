@@ -1,29 +1,102 @@
-# Create T3 App
+# Marko Malec — Portfolio
 
-This is a [T3 Stack](https://create.t3.gg/) project bootstrapped with `create-t3-app`.
+A personal portfolio for a web developer. **Next.js 15 (App Router)** + React 19,
+[Tailwind CSS 4](https://tailwindcss.com), [Lenis](https://lenis.dev) for smooth
+scroll and [GSAP](https://gsap.com) for the scroll-triggered text entrances.
 
-## What's next? How do I make an app with this?
+Ported from the original Vite + React Router build. The design is unchanged —
+what moved is where the work happens: the head is rendered, not written by an
+effect; every route is HTML at build time; the fonts and images are served by
+the framework.
 
-We try to keep this project as simple as possible, so you can start with just the scaffolding we set up for you, and add additional things later when they become necessary.
+---
 
-If you are not familiar with the different technologies used in this project, please refer to the respective docs. If you still are in the wind, please join our [Discord](https://t3.gg/discord) and ask for help.
+## Run it
 
-- [Next.js](https://nextjs.org)
-- [NextAuth.js](https://next-auth.js.org)
-- [Prisma](https://prisma.io)
-- [Drizzle](https://orm.drizzle.team)
-- [Tailwind CSS](https://tailwindcss.com)
-- [tRPC](https://trpc.io)
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static export of every route
+npm run preview  # build, then serve it
+npm run check    # lint + typecheck
+```
 
-## Learn More
+`NEXT_PUBLIC_SITE_URL` sets the origin behind every canonical URL, Open Graph
+tag, sitemap entry and JSON-LD `@id`. It defaults to `https://markomalec.com`.
 
-To learn more about the [T3 Stack](https://create.t3.gg/), take a look at the following resources:
+## Routing
 
-- [Documentation](https://create.t3.gg/)
-- [Learn the T3 Stack](https://create.t3.gg/en/faq#what-learning-resources-are-currently-available) — Check out these awesome tutorials
+| Route          | File                          | Rendering                          |
+| -------------- | ----------------------------- | ---------------------------------- |
+| `/`            | `app/page.tsx`                | Static                             |
+| `/work/[slug]` | `app/work/[slug]/page.tsx`    | Static, one page per project       |
+| 404            | `app/not-found.tsx`           | Static                             |
+| `/sitemap.xml` | `app/sitemap.ts`              | Generated from the project list    |
+| `/robots.txt`  | `app/robots.ts`               | Generated                          |
 
-You can check out the [create-t3-app GitHub repository](https://github.com/t3-oss/create-t3-app) — your feedback and contributions are welcome!
+`generateStaticParams` enumerates the case studies and `dynamicParams = false`
+turns any other slug into a real 404 — there is no such thing as a project that
+is not in `data/site.js`.
 
-## How do I deploy this?
+### The shell
 
-Follow our deployment guides for [Vercel](https://create.t3.gg/en/deployment/vercel), [Netlify](https://create.t3.gg/en/deployment/netlify) and [Docker](https://create.t3.gg/en/deployment/docker) for more information.
+`app/layout.tsx` renders `components/AppShell.tsx` around `children`. Smooth
+scroll, the grain, the preloader, the curtain, the nav and the footer all live
+there, so a navigation replaces only the page: the Lenis instance is never torn
+down and rebuilt, and the nav never re-mounts mid-transition.
+
+`lib/stage.tsx` publishes what the shell knows — `ready`, `reduced`, `routeKey`
+and the scroll handles — as context. A page is a child of the layout and cannot
+be handed props, so a marquee that reads scroll velocity asks for it instead.
+
+### The page transition
+
+The App Router swaps `children` the moment a navigation resolves, which would
+tear the outgoing page away before the curtain had covered it. So the click is
+intercepted instead — `components/TransitionLink.tsx` over
+`hooks/useRouteCurtain.ts`:
+
+1. Click. Nothing navigates yet; the outgoing page stays mounted and visible.
+2. The curtain sweeps up over it (640ms), naming where you are going.
+3. Under cover, `router.push` runs and the scroll jumps — never in view.
+4. The curtain sweeps off through the top (780ms) while the incoming page runs
+   the _same_ staggered reveal as first load. One choreography, reused.
+
+It is a real `next/link`, so it still prefetches, and a modified click — new
+tab, middle button — does what the browser promises. A handler that has already
+called `preventDefault` keeps its own behaviour: that is how the nav's in-page
+section links stay in-page.
+
+Back and forward get no curtain, because there is no moment left at which to
+raise one; they still replay the page's reveals. Under
+`prefers-reduced-motion` the whole mechanism is bypassed.
+
+## SEO
+
+`lib/seo.ts` is the single source: one `getSeo(path)` describing a page, and
+`toMetadata()` turning it into the App Router's `Metadata`. Titles,
+descriptions, canonicals, Open Graph, Twitter cards and JSON-LD are all emitted
+with the HTML — a crawler sees them without running a line of JavaScript.
+
+## Fonts and images
+
+Three families, three jobs — Archivo (variable, with its `wdth` axis), Instrument
+Serif italic and JetBrains Mono — self-hosted and preloaded through `next/font`.
+The display face is measured and refitted at runtime (`hooks/useFitText.js`), so
+a face that arrived at a different width would visibly re-solve the headline;
+the generated metric-matched fallbacks keep that from happening.
+
+Photography goes through `next/image` with real intrinsic dimensions and
+`sizes`, so each viewport gets a correctly sized AVIF or WebP.
+
+## Editing the content
+
+**Everything you need to change lives in one file: `src/data/site.js`.** No copy
+is hard-coded in a component. `src/data/site.d.ts` is the contract that file
+answers to.
+
+## What is still plain JSX
+
+The components carried over from the Vite build are still `.jsx`/`.js` and are
+scheduled for conversion; `checkJs` is off for that reason. Everything written
+for this project is TypeScript.

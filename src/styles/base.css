@@ -1,0 +1,244 @@
+/* Only site-wide browser behaviour and library-generated markup remain here.
+   Component layout and presentation live in Tailwind classes in JSX. */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--paper);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-size: var(--fs-body);
+    font-variation-settings: "wdth" var(--wdth-normal);
+    line-height: var(--lead-body);
+    letter-spacing: var(--track-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    overscroll-behavior-y: none;
+  }
+
+  img,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    letter-spacing: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ul,
+  ol {
+    list-style: none;
+  }
+
+  ::selection {
+    background: var(--minium);
+    color: var(--paper);
+  }
+
+  ::-moz-selection {
+    background: var(--minium);
+    color: var(--paper);
+  }
+
+  :focus {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--minium);
+    outline-offset: 4px;
+    border-radius: 1px;
+  }
+}
+
+/* Lenis owns scrolling while active. These selectors are part of its public
+   integration contract and therefore intentionally remain global CSS. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* The cursor controller toggles this body class imperatively. */
+@media (hover: hover) and (pointer: fine) {
+  body.has-cursor,
+  body.has-cursor a,
+  body.has-cursor button {
+    cursor: none;
+  }
+}
+
+/* Local creative cursor. Position and shape animation are driven by GSAP. */
+.c-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: var(--z-cursor);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, width, height;
+}
+
+.c-cursor__inner {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border-radius: inherit;
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  font-weight: 500;
+  letter-spacing: var(--track-caps);
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.c-cursor__inner-icon {
+  max-width: none;
+}
+
+/* GSAP SplitText creates these nodes outside React. The one-axis clipping and
+   descender compensation cannot be attached at the JSX call sites. */
+.char-mask,
+.word-mask,
+.line-mask {
+  display: inline-block;
+  overflow: visible clip !important;
+  padding-bottom: var(--mask-pad, 0.12em);
+  margin-bottom: calc(var(--mask-pad, 0.12em) * -1);
+}
+
+.char,
+.word,
+.line {
+  display: inline-block;
+  font-style: inherit;
+}
+
+[data-reveal-text="lines"],
+[data-reveal-text="lines"] > [data-reveal-stage],
+.line-mask,
+.line {
+  display: block;
+}
+
+[data-reveal-source][data-accessible-only] {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.char-mask {
+  --mask-pad: 0.18em;
+  vertical-align: top;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+
+  70%,
+  100% {
+    transform: scale(3.6);
+    opacity: 0;
+  }
+}
+
+/* Honour reduced motion even for inline styles and GSAP-owned nodes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  [data-reveal],
+  .char,
+  .word,
+  .line {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .char-mask,
+  .word-mask,
+  .line-mask {
+    overflow: visible !important;
+  }
+
+  [data-reveal-source] {
+    display: inline !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+  }
+
+  [data-reveal-stage] {
+    display: none !important;
+  }
+}
