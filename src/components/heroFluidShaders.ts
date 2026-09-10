@@ -2,7 +2,20 @@ const v = `varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position,1.);
 const p = `precision highp float;`;
 const s = `precision mediump sampler2D;`;
 
-const shaders = {
+export type ShaderSource = readonly [vertex: string, fragment: string];
+
+type ShaderName =
+  | "splat"
+  | "advection"
+  | "divergence"
+  | "curl"
+  | "vorticity"
+  | "pressure"
+  | "gradientSubtract"
+  | "clear"
+  | "display";
+
+const shaders: Record<ShaderName, ShaderSource> = {
   splat: [
     v,
     `${p} ${s}

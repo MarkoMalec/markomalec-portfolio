@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { MouseEvent } from "react";
 
 import TransitionLink from "~/components/TransitionLink";
 import { identity, nav as navItems, social } from "~/data/site";
@@ -10,6 +11,8 @@ import { EASE, gsap } from "~/lib/motion";
 import { useStage } from "~/lib/stage";
 
 const secondaryLinks = social.filter((item) => item.label !== "Email");
+
+type ScrollTarget = 0 | HTMLElement;
 
 export default function Nav() {
   const { lenisRef, pageShellRef, ready, reduced, scrollRef } = useStage();
@@ -20,12 +23,12 @@ export default function Nav() {
   const lastY = useRef(0);
   const menuOpenRef = useRef(false);
   const isAnimating = useRef(false);
-  const timeline = useRef(null);
-  const overlayRef = useRef(null);
-  const overlayContentRef = useRef(null);
-  const mediaRef = useRef(null);
-  const labelTrackRef = useRef(null);
-  const toggleRef = useRef(null);
+  const timeline = useRef<gsap.core.Timeline | null>(null);
+  const overlayRef = useRef<HTMLDivElement | null>(null);
+  const overlayContentRef = useRef<HTMLDivElement | null>(null);
+  const mediaRef = useRef<HTMLDivElement | null>(null);
+  const labelTrackRef = useRef<HTMLSpanElement | null>(null);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
   const previousOverflow = useRef({ html: "", body: "" });
   const pathname = usePathname();
   const onHome = pathname === "/";
@@ -57,7 +60,7 @@ export default function Nav() {
   }, [scrollRef]);
 
   const lockPage = useCallback(
-    (lock) => {
+    (lock: boolean) => {
       const shell = pageShellRef?.current;
 
       if (lock) {
@@ -83,14 +86,18 @@ export default function Nav() {
   const getAnimatedElements = useCallback(() => {
     const overlay = overlayRef.current;
     return {
-      copy: overlay ? gsap.utils.toArray("[data-menu-copy]", overlay) : [],
-      lines: overlay ? gsap.utils.toArray("[data-menu-line]", overlay) : [],
+      copy: overlay
+        ? gsap.utils.toArray<HTMLElement>("[data-menu-copy]", overlay)
+        : [],
+      lines: overlay
+        ? gsap.utils.toArray<HTMLElement>("[data-menu-line]", overlay)
+        : [],
       shell: pageShellRef?.current,
     };
   }, [pageShellRef]);
 
   const closeMenu = useCallback(
-    (onComplete, immediate = false) => {
+    (onComplete?: () => void, immediate = false) => {
       if (!menuOpenRef.current && !isAnimating.current) {
         onComplete?.();
         return;
@@ -217,7 +224,7 @@ export default function Nav() {
   }, [getAnimatedElements, lockPage, reduced]);
 
   useEffect(() => {
-    const onKeyDown = (event) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape" || !menuOpenRef.current) return;
       closeMenu(() => toggleRef.current?.focus({ preventScroll: true }));
     };
@@ -235,7 +242,7 @@ export default function Nav() {
   );
 
   const scrollTo = useCallback(
-    (target) => {
+    (target: ScrollTarget) => {
       const lenis = lenisRef?.current;
       if (lenis)
         lenis.scrollTo(target, {
@@ -248,7 +255,7 @@ export default function Nav() {
     [lenisRef],
   );
 
-  const handleHomeClick = (event) => {
+  const handleHomeClick = (event: MouseEvent<HTMLAnchorElement>) => {
     if (!onHome) {
       if (menuOpenRef.current) closeMenu();
       return;
@@ -258,12 +265,15 @@ export default function Nav() {
     else scrollTo(0);
   };
 
-  const handleSectionClick = (event, hash) => {
+  const handleSectionClick = (
+    event: MouseEvent<HTMLAnchorElement>,
+    hash: string,
+  ) => {
     if (!onHome) {
       closeMenu();
       return;
     }
-    const target = document.querySelector(hash);
+    const target = document.querySelector<HTMLElement>(hash);
     if (!target) return;
     event.preventDefault();
     closeMenu(() => scrollTo(target));

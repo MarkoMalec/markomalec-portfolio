@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
 /* A continuous, engraved ribbon. Folds and ink lines are evaluated on the
    GPU, with no textures or 3D library. SVG is the no-WebGL artwork. */
@@ -83,7 +84,29 @@ void main() {
 const SEGMENTS = 256;
 const ROWS = 48;
 
-function hexToRgb(hex) {
+const UNIFORM_NAMES = [
+  "view",
+  "mouse",
+  "time",
+  "engaged",
+  "variant",
+  "tint",
+  "paper",
+  "ink",
+  "lines",
+] as const;
+
+type UniformName = (typeof UNIFORM_NAMES)[number];
+
+type PigmentFieldProps = {
+  tint?: string;
+  reduced?: boolean;
+  variant?: number;
+  index?: string;
+  className?: string;
+};
+
+function hexToRgb(hex: string): [number, number, number] {
   const clean = hex.trim().replace("#", "");
   const full =
     clean.length === 3 ? [...clean].map((c) => c + c).join("") : clean;
@@ -91,12 +114,16 @@ function hexToRgb(hex) {
   return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 }
 
-function compile(gl, type, source) {
-  const shader = gl.createShader(type);
+function compile(
+  gl: WebGLRenderingContext,
+  type: number,
+  source: string,
+): WebGLShader {
+  const shader = gl.createShader(type)!;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    const log = gl.getShaderInfoLog(shader);
+    const log = gl.getShaderInfoLog(shader) ?? "";
     gl.deleteShader(shader);
     throw new Error(log || "Shader compilation failed");
   }
@@ -151,9 +178,9 @@ export default function PigmentField({
   variant = 0,
   index = "01",
   className = "",
-}) {
-  const fieldRef = useRef(null);
-  const canvasRef = useRef(null);
+}: PigmentFieldProps) {
+  const fieldRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [rendered, setRendered] = useState(false);
   const [contextVersion, setContextVersion] = useState(0);
 
@@ -162,12 +189,12 @@ export default function PigmentField({
     const field = fieldRef.current;
     if (!canvas || !field) return undefined;
     setRendered(false);
-    let gl;
-    let program;
-    let vertexShader;
-    let fragmentShader;
-    let vertexBuffer;
-    let indexBuffer;
+    let gl!: WebGLRenderingContext;
+    let program!: WebGLProgram;
+    let vertexShader!: WebGLShader;
+    let fragmentShader!: WebGLShader;
+    let vertexBuffer!: WebGLBuffer;
+    let indexBuffer!: WebGLBuffer;
     const release = () => {
       if (!gl || gl.isContextLost()) return;
       if (vertexBuffer) gl.deleteBuffer(vertexBuffer);
@@ -182,23 +209,24 @@ export default function PigmentField({
         antialias: true,
         alpha: false,
         powerPreference: "low-power",
-      });
-      if (!gl || !gl.getExtension("OES_standard_derivatives")) return undefined;
+      })!;
+      if (!gl?.getExtension("OES_standard_derivatives")) return undefined;
       vertexShader = compile(gl, gl.VERTEX_SHADER, VERT);
       fragmentShader = compile(gl, gl.FRAGMENT_SHADER, FRAG);
-      program = gl.createProgram();
+      program = gl.createProgram()!;
       gl.attachShader(program, vertexShader);
       gl.attachShader(program, fragmentShader);
       gl.linkProgram(program);
       if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        throw new Error(gl.getProgramInfoLog(program) || "Shader link failed");
+        const log = gl.getProgramInfoLog(program) ?? "";
+        throw new Error(log || "Shader link failed");
       }
       gl.useProgram(program);
       const mesh = createMesh();
-      vertexBuffer = gl.createBuffer();
+      vertexBuffer = gl.createBuffer()!;
       gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
       gl.bufferData(gl.ARRAY_BUFFER, mesh.vertices, gl.STATIC_DRAW);
-      indexBuffer = gl.createBuffer();
+      indexBuffer = gl.createBuffer()!;
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, indexBuffer);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
       const location = gl.getAttribLocation(program, "a_surface");
@@ -213,18 +241,10 @@ export default function PigmentField({
     }
 
     const uniforms = Object.fromEntries(
-      [
-        "view",
-        "mouse",
-        "time",
-        "engaged",
-        "variant",
-        "tint",
-        "paper",
-        "ink",
-        "lines",
-      ].map((name) => [name, gl.getUniformLocation(program, `u_${name}`)]),
-    );
+      UNIFORM_NAMES.map(
+        (name) => [name, gl.getUniformLocation(program, `u_${name}`)] as const,
+      ),
+    ) as Record<UniformName, WebGLUniformLocation | null>;
     const style = getComputedStyle(field);
     const paper = hexToRgb(style.getPropertyValue("--paper") || "#f0ede6");
     gl.clearColor(...paper, 1);
@@ -265,7 +285,7 @@ export default function PigmentField({
       gl.uniform1f(uniforms.lines, rect.width < 600 ? 42 : 60);
       draw();
     };
-    const loop = (now) => {
+    const loop = (now: number) => {
       frame = 0;
       const dt = previous ? Math.min((now - previous) / 1000, 0.05) : 1 / 60;
       previous = now;
@@ -291,14 +311,14 @@ export default function PigmentField({
     const leave = () => {
       mouse.target = 0;
     };
-    const move = (event) => {
+    const move = (event: PointerEvent) => {
       if (reduced || event.pointerType === "touch") return;
       const rect = field.getBoundingClientRect();
       mouse.tx = ((event.clientX - rect.left) / rect.width) * 3 - 1;
       mouse.ty = 1 - ((event.clientY - rect.top) / rect.height) * 2;
       mouse.target = 1;
     };
-    const onContextLost = (event) => {
+    const onContextLost = (event: Event) => {
       event.preventDefault();
       lost = true;
       setRendered(false);
@@ -313,7 +333,7 @@ export default function PigmentField({
     };
     const ro = new ResizeObserver(resize);
     const io = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
+      visible = entry!.isIntersecting;
       if (!visible) leave();
       syncPlayback();
     });
@@ -349,7 +369,7 @@ export default function PigmentField({
     <div
       ref={fieldRef}
       className={`group mobile:mx-[calc(var(--gutter)*-0.5)] mobile:min-h-[16rem] relative isolate min-h-[clamp(18rem,30vw,26rem)] min-w-0 text-[var(--pigment-tint)] ${className}`}
-      style={{ "--pigment-tint": tint }}
+      style={{ "--pigment-tint": tint } as CSSProperties}
       data-rendered={rendered}
       data-motion={!reduced && rendered}
       aria-hidden="true"

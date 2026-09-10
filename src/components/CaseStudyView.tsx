@@ -3,12 +3,14 @@
 import { useGSAP } from "@gsap/react";
 import Image from "next/image";
 import { useLayoutEffect } from "react";
+import type { CSSProperties } from "react";
 
 import PigmentField from "~/components/PigmentField";
 import Poster from "~/components/Poster";
 import RevealText from "~/components/RevealText";
 import TransitionLink from "~/components/TransitionLink";
 import { projects } from "~/data/site";
+import type { ProjectImage as ProjectImageData } from "~/data/site";
 import { useFitText } from "~/hooks/useFitText";
 import { gsap } from "~/lib/motion";
 import { useStage } from "~/lib/stage";
@@ -22,7 +24,19 @@ import { useStage } from "~/lib/stage";
    that hands you straight back into the transition.
    ============================================================ */
 
-function ProjectImage({ image, className = "", style, sizes = "100vw" }) {
+type ProjectImageProps = {
+  image: ProjectImageData;
+  className?: string;
+  style?: CSSProperties;
+  sizes?: string;
+};
+
+function ProjectImage({
+  image,
+  className = "",
+  style,
+  sizes = "100vw",
+}: ProjectImageProps) {
   return (
     <Image
       className={className}
@@ -41,10 +55,10 @@ const PAIR_SIZES = "(min-width: 62rem) 50vw, 100vw";
 /** Three phone screenshots inside a 62rem measure. */
 const SCREEN_SIZES = "(min-width: 62rem) 20rem, 32vw";
 
-export default function CaseStudyView({ slug }) {
+export default function CaseStudyView({ slug }: { slug: string }) {
   const { ready, reduced } = useStage();
   const project = projects.find((p) => p.slug === slug);
-  const { ref: titleRef, fit: fitTitle } = useFitText({
+  const { ref: titleRef, fit: fitTitle } = useFitText<HTMLHeadingElement>({
     target: 0.98,
     max: 2.2,
   });
@@ -81,7 +95,7 @@ export default function CaseStudyView({ slug }) {
   if (!project) return null;
 
   const index = projects.indexOf(project);
-  const next = projects[(index + 1) % projects.length];
+  const next = projects[(index + 1) % projects.length]!;
   const cs = project.caseStudy;
   const state = ready ? "is-revealed" : "";
 
@@ -209,7 +223,7 @@ export default function CaseStudyView({ slug }) {
             return (
               <figure
                 className="mb-s9"
-                data-tone={block.tone || "paper"}
+                data-tone={block.tone ?? "paper"}
                 data-reveal
                 key={`g${i}`}
               >
@@ -217,7 +231,7 @@ export default function CaseStudyView({ slug }) {
                   {block.images.map((item) => (
                     <div
                       className="border-rule bg-paper-raised overflow-hidden border"
-                      style={{ aspectRatio: item.aspect || "16 / 9" }}
+                      style={{ aspectRatio: item.aspect ?? "16 / 9" }}
                       key={item.src}
                     >
                       <ProjectImage
@@ -362,21 +376,21 @@ export default function CaseStudyView({ slug }) {
               <section
                 className="mb-s9 mobile:-mx-gutter overflow-hidden p-[clamp(1.25rem,4vw,4rem)]"
                 style={{
-                  backgroundColor: block.background || "#383e32",
-                  color: block.text || "#e1c7ac",
+                  backgroundColor: block.background ?? "#383e32",
+                  color: block.text ?? "#e1c7ac",
                 }}
                 key={`m${i}`}
               >
                 <header
                   className="gap-s5 pt-s3 lg:gap-s8 grid border-t lg:grid-cols-[3fr_8fr]"
                   style={{
-                    borderColor: `color-mix(in srgb, ${block.text || "#e1c7ac"} 34%, transparent)`,
+                    borderColor: `color-mix(in srgb, ${block.text ?? "#e1c7ac"} 34%, transparent)`,
                   }}
                 >
                   <span
                     className="font-site-mono text-site-micro tracking-site-caps wdth-reset leading-none font-normal uppercase"
                     style={{
-                      color: `color-mix(in srgb, ${block.text || "#e1c7ac"} 78%, transparent)`,
+                      color: `color-mix(in srgb, ${block.text ?? "#e1c7ac"} 78%, transparent)`,
                     }}
                   >
                     <RevealText>{block.label}</RevealText>
@@ -388,7 +402,7 @@ export default function CaseStudyView({ slug }) {
                     <p
                       className="mt-s4 text-site-body max-w-[var(--measure-wide)] leading-[1.6]"
                       style={{
-                        color: `color-mix(in srgb, ${block.text || "#e1c7ac"} 82%, transparent)`,
+                        color: `color-mix(in srgb, ${block.text ?? "#e1c7ac"} 82%, transparent)`,
                       }}
                     >
                       <RevealText delay={0.055}>{block.caption}</RevealText>
@@ -404,7 +418,7 @@ export default function CaseStudyView({ slug }) {
                       image={item}
                       className={`shadow-mobile block h-auto w-full border ${imageIndex === 1 ? "lg:mt-s7" : ""}`}
                       style={{
-                        borderColor: `color-mix(in srgb, ${block.text || "#e1c7ac"} 25%, transparent)`,
+                        borderColor: `color-mix(in srgb, ${block.text ?? "#e1c7ac"} 25%, transparent)`,
                       }}
                       sizes={SCREEN_SIZES}
                       key={item.src}
@@ -420,7 +434,7 @@ export default function CaseStudyView({ slug }) {
               <figure className="mb-s9" data-reveal key={`f${i}`}>
                 <div
                   className="border-rule bg-paper-raised overflow-hidden border"
-                  style={{ aspectRatio: block.aspect || "16 / 9" }}
+                  style={{ aspectRatio: block.aspect ?? "16 / 9" }}
                 >
                   {block.src ? (
                     <ProjectImage

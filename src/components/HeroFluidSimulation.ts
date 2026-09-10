@@ -1,8 +1,100 @@
 import * as THREE from "three";
 import shaders from "~/components/heroFluidShaders";
+import type { ShaderSource } from "~/components/heroFluidShaders";
+
+export type HeroFluidConfig = {
+  simResolution: number;
+  dyeResolution: number;
+  curl: number;
+  pressureIterations: number;
+  velocityDissipation: number;
+  dyeDissipation: number;
+  splatRadius: number;
+  forceStrength: number;
+  pressureDecay: number;
+  threshold: number;
+  edgeSoftness: number;
+  inkColor: number;
+};
+
+type ResolvedConfig = Omit<HeroFluidConfig, "inkColor"> & {
+  inkColor: THREE.Color;
+};
+
+type DoubleTarget = {
+  read: THREE.WebGLRenderTarget;
+  write: THREE.WebGLRenderTarget;
+  swap(): void;
+};
+
+type TargetSize = { w: number; h: number };
+
+type Pointer = {
+  x: number;
+  y: number;
+  velocityX: number;
+  velocityY: number;
+  moved: boolean;
+  inside: boolean;
+};
+
+type MaterialName =
+  | "splat"
+  | "advection"
+  | "divergence"
+  | "curl"
+  | "vorticity"
+  | "pressure"
+  | "gradientSubtract"
+  | "clear"
+  | "display";
+
+type Materials = Record<MaterialName, THREE.ShaderMaterial>;
+
+type Uniforms = Record<string, THREE.IUniform>;
 
 export class HeroFluidSimulation {
-  constructor(canvas, element, config) {
+  canvas: HTMLCanvasElement;
+  element: HTMLElement;
+  config: ResolvedConfig;
+  frame: number;
+  visible: boolean;
+  lost: boolean;
+  disposed: boolean;
+  lastTime: number;
+  idleTime: number;
+  mouse: Pointer;
+  simTexel: THREE.Vector2;
+  tick: (now: number) => void;
+
+  width!: number;
+  height!: number;
+  dpr!: number;
+  renderer!: THREE.WebGLRenderer;
+  scene!: THREE.Scene;
+  camera!: THREE.OrthographicCamera;
+  quad!: THREE.Mesh;
+  material!: Materials;
+  simSize!: TargetSize;
+  dyeSize!: TargetSize;
+  velocity!: DoubleTarget;
+  dye!: DoubleTarget;
+  pressure!: DoubleTarget;
+  divergence!: THREE.WebGLRenderTarget;
+  curl!: THREE.WebGLRenderTarget;
+  resizeObserver!: ResizeObserver;
+  intersectionObserver!: IntersectionObserver;
+  onMove!: (event: PointerEvent) => void;
+  onLeave!: () => void;
+  onVisibility!: () => void;
+  onContextLost!: (event: Event) => void;
+  onContextRestored!: () => void;
+
+  constructor(
+    canvas: HTMLCanvasElement,
+    element: HTMLElement,
+    config: HeroFluidConfig,
+  ) {
     this.canvas = canvas;
     this.element = element;
     this.config = { ...config, inkColor: new THREE.Color(config.inkColor) };
@@ -73,8 +165,9 @@ export class HeroFluidSimulation {
       magFilter: THREE.LinearFilter,
     };
 
-    const single = (w, h) => new THREE.WebGLRenderTarget(w, h, options);
-    const double = (w, h) => ({
+    const single = (w: number, h: number) =>
+      new THREE.WebGLRenderTarget(w, h, options);
+    const double = (w: number, h: number): DoubleTarget => ({
       read: single(w, h),
       write: single(w, h),
       swap() {
@@ -83,7 +176,7 @@ export class HeroFluidSimulation {
     });
 
     // Resolution caps the long edge on portrait screens as well as desktop.
-    const size = (resolution) => ({
+    const size = (resolution: number): TargetSize => ({
       w: Math.max(1, Math.round(resolution * Math.min(aspect, 1))),
       h: Math.max(1, Math.round(resolution / Math.max(aspect, 1))),
     });
@@ -99,7 +192,7 @@ export class HeroFluidSimulation {
     this._clearTargets();
   }
 
-  _targets() {
+  _targets(): THREE.WebGLRenderTarget[] {
     return [
       this.velocity?.read,
       this.velocity?.write,
@@ -109,7 +202,7 @@ export class HeroFluidSimulation {
       this.curl,
       this.pressure?.read,
       this.pressure?.write,
-    ].filter(Boolean);
+    ].filter((target): target is THREE.WebGLRenderTarget => Boolean(target));
   }
 
   _clearTargets() {
@@ -144,7 +237,7 @@ export class HeroFluidSimulation {
   }
 
   _setupMaterials() {
-    const make = ([vert, frag], uniforms) =>
+    const make = ([vert, frag]: ShaderSource, uniforms: Uniforms) =>
       new THREE.ShaderMaterial({
         vertexShader: vert,
         fragmentShader: frag,
@@ -154,9 +247,9 @@ export class HeroFluidSimulation {
         blending: THREE.NoBlending,
         toneMapped: false,
       });
-    const tex = () => ({ value: null });
-    const num = (v = 0) => ({ value: v });
-    const vec2 = () => ({ value: new THREE.Vector2() });
+    const tex = (): THREE.IUniform => ({ value: null });
+    const num = (v = 0): THREE.IUniform => ({ value: v });
+    const vec2 = (): THREE.IUniform => ({ value: new THREE.Vector2() });
 
     this.material = {
       splat: make(shaders.splat, {
@@ -206,7 +299,7 @@ export class HeroFluidSimulation {
   }
 
   _setupInput() {
-    this.onMove = (event) => {
+    this.onMove = (event: PointerEvent) => {
       if (
         event.pointerType === "touch" ||
         this.lost ||
@@ -251,14 +344,14 @@ export class HeroFluidSimulation {
     this.resizeObserver = new ResizeObserver(() => this.resize());
     this.resizeObserver.observe(this.element);
     this.intersectionObserver = new IntersectionObserver(([entry]) => {
-      this.visible = entry.isIntersecting;
+      this.visible = entry!.isIntersecting;
       if (!this.visible) this._pause();
     });
     this.intersectionObserver.observe(this.element);
     this.onVisibility = () => {
       if (document.hidden) this._pause();
     };
-    this.onContextLost = (event) => {
+    this.onContextLost = (event: Event) => {
       event.preventDefault();
       this.lost = true;
       this.canvas.style.visibility = "hidden";
@@ -311,20 +404,23 @@ export class HeroFluidSimulation {
     }
   }
 
-  _pass(material, target) {
+  _pass(
+    material: THREE.ShaderMaterial,
+    target?: THREE.WebGLRenderTarget | null,
+  ) {
     this.quad.material = material;
     this.renderer.setRenderTarget(target ?? null);
     this.renderer.render(this.scene, this.camera);
   }
 
-  _set(material, values) {
+  _set(material: THREE.ShaderMaterial, values: Record<string, unknown>) {
     Object.entries(values).forEach(
-      ([key, val]) => (material.uniforms[key].value = val),
+      ([key, val]) => (material.uniforms[key]!.value = val),
     );
     return material;
   }
 
-  _splat(x, y, velocityX, velocityY) {
+  _splat(x: number, y: number, velocityX: number, velocityY: number) {
     const { material: m, velocity: vel, dye, width, height, config: c } = this;
     this._set(m.splat, {
       aspectRatio: width / height,
@@ -347,7 +443,7 @@ export class HeroFluidSimulation {
     dye.swap();
   }
 
-  _simulate(dt) {
+  _simulate(dt: number) {
     const {
       material: m,
       velocity: vel,
@@ -392,7 +488,7 @@ export class HeroFluidSimulation {
 
     this._set(m.pressure, { uDivergence: div.texture, texelSize: simTexel });
     for (let i = 0; i < c.pressureIterations; i++) {
-      m.pressure.uniforms.uPressure.value = pres.read.texture;
+      m.pressure.uniforms.uPressure!.value = pres.read.texture;
       this._pass(m.pressure, pres.write);
       pres.swap();
     }
@@ -440,7 +536,7 @@ export class HeroFluidSimulation {
     );
   }
 
-  _tick(now) {
+  _tick(now: number) {
     this.frame = 0;
     if (this.disposed || this.lost || !this.visible || document.hidden) return;
     // Bound the expensive pressure solve to 60 Hz, even on fast displays.
@@ -472,7 +568,9 @@ export class HeroFluidSimulation {
 
   _disposeResources() {
     for (const target of this._targets()) target.dispose();
-    for (const material of Object.values(this.material || {}))
+    for (const material of Object.values<THREE.ShaderMaterial>(
+      this.material || {},
+    ))
       material.dispose();
     this.quad?.geometry.dispose();
   }

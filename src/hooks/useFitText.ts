@@ -2,6 +2,14 @@
 
 import { useCallback, useLayoutEffect, useRef } from "react";
 
+type FitTextOptions = {
+  target?: number;
+  min?: number;
+  max?: number;
+  roomPx?: (() => number) | null;
+  enabled?: boolean;
+};
+
 /**
  * Measure-and-fit for display type.
  *
@@ -17,23 +25,28 @@ import { useCallback, useLayoutEffect, useRef } from "react";
  * again on resize — never mid-scroll — so it costs one layout, not a frame
  * budget, and produces no CLS because it settles behind the preloader.
  */
-export function useFitText({
+export function useFitText<
+  T extends HTMLElement = HTMLElement,
+  B extends HTMLElement = HTMLElement,
+>({
   target = 0.98,
   min = 0.35,
   max = 2,
   roomPx = null,
   enabled = true,
-} = {}) {
-  const ref = useRef(null);
+}: FitTextOptions = {}) {
+  const ref = useRef<T | null>(null);
   // Optional constraint box. A shrink-to-fit element (an inline-block link)
   // sizes itself to its own text, so it cannot tell you what it must fit
   // inside — point this at the block that sets the real limit.
-  const boxRef = useRef(null);
+  const boxRef = useRef<B | null>(null);
 
   const fit = useCallback(() => {
     const el = ref.current;
     if (!el) return;
-    const lines = Array.from(el.querySelectorAll("[data-fit-line]"));
+    const lines = Array.from(
+      el.querySelectorAll<HTMLElement>("[data-fit-line]"),
+    );
     if (lines.length === 0) return;
 
     // Measure at the unscaled size, so the result never compounds.
@@ -46,7 +59,7 @@ export function useFitText({
       // clientWidth of zero, so fall back to the block that contains it.
       const available = boxRef.current
         ? boxRef.current.clientWidth
-        : line.clientWidth || line.parentElement?.clientWidth || 0;
+        : line.clientWidth || (line.parentElement?.clientWidth ?? 0);
       range.selectNodeContents(line);
       const textWidth = range.getBoundingClientRect().width;
       if (!available || !textWidth) continue;
@@ -82,7 +95,7 @@ export function useFitText({
     const ro = new ResizeObserver(schedule);
     if (ref.current) ro.observe(ref.current);
     window.addEventListener("resize", schedule);
-    if (document.fonts) document.fonts.ready.then(schedule);
+    if (document.fonts) void document.fonts.ready.then(schedule);
 
     return () => {
       cancelAnimationFrame(raf);

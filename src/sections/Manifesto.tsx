@@ -8,7 +8,7 @@ import { manifesto } from "~/data/site";
 import { GSAPSplitText, gsap } from "~/lib/motion";
 
 export default function Manifesto() {
-  const sectionRef = useRef(null);
+  const sectionRef = useRef<HTMLElement | null>(null);
 
   useGSAP(
     () => {
@@ -26,7 +26,7 @@ export default function Manifesto() {
           charsClass: "precision-char",
         });
 
-        split.chars.forEach((character) => {
+        split.chars.forEach((character: Element) => {
           character.setAttribute("aria-hidden", "true");
         });
 

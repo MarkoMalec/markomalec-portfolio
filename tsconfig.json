@@ -13,9 +13,7 @@
     /* Strictness */
     "strict": true,
     "noUncheckedIndexedAccess": true,
-    // The components carried over from the Vite build are still plain JSX and
-    // are scheduled for conversion; type-check the TypeScript surface only.
-    "checkJs": false,
+    "checkJs": true,
 
     /* Bundled projects */
     "lib": ["dom", "dom.iterable", "ES2022"],

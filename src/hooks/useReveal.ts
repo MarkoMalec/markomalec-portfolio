@@ -3,11 +3,21 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap, ScrollTrigger, scheduleRefresh, EASE } from "~/lib/motion";
 
+type RevealOptions = {
+  scope: { current: HTMLElement | null };
+  reduced: boolean;
+  ready: boolean;
+  routeKey: string;
+};
+
 /** Small, once-per-visit entrances for media and non-text blocks. Text owns
  * its reveal through components/RevealText.jsx, so this deliberately steps
  * around it rather than animating the same content a second time. */
-export function useReveal({ scope, reduced, ready, routeKey }) {
-  const completed = useRef({ routeKey, nodes: new WeakSet() });
+export function useReveal({ scope, reduced, ready, routeKey }: RevealOptions) {
+  const completed = useRef<{ routeKey: string; nodes: WeakSet<Element> }>({
+    routeKey,
+    nodes: new WeakSet(),
+  });
 
   useLayoutEffect(() => {
     const root = scope.current;
@@ -17,14 +27,16 @@ export function useReveal({ scope, reduced, ready, routeKey }) {
     }
 
     const seen = completed.current.nodes;
-    const nodes = Array.from(root.querySelectorAll("[data-reveal]"));
+    const nodes = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-reveal]"),
+    );
     if (reduced) {
       nodes.forEach((node) => seen.add(node));
       return undefined;
     }
     if (!ready) return undefined;
 
-    const animations = new Map();
+    const animations = new Map<Element, gsap.core.Tween>();
     const context = gsap.context(() => {
       nodes.forEach((node) => {
         // Restored scroll positions and in-progress reading stay undisturbed.
@@ -74,14 +86,14 @@ export function useReveal({ scope, reduced, ready, routeKey }) {
     };
     const resizeObserver = new ResizeObserver(refresh);
     resizeObserver.observe(root);
-    document.fonts?.ready.then(refresh);
+    void document.fonts?.ready.then(refresh);
     document.fonts?.addEventListener("loadingdone", refresh);
     refresh();
 
     // A keyboard jump must expose the focused link without waiting for motion.
-    const onFocus = (event) => {
-      const node = event.target.closest("[data-reveal]");
-      animations.get(node)?.progress(1);
+    const onFocus = (event: FocusEvent) => {
+      const node = (event.target as Element | null)?.closest("[data-reveal]");
+      if (node) animations.get(node)?.progress(1);
     };
     root.addEventListener("focusin", onFocus);
 

@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import type { MouseEvent } from "react";
 import { identity } from "~/data/site";
 import { useStage } from "~/lib/stage";
 
 export default function Footer() {
-  const { lenisRef, reduced } = useStage();
+  const { lenisRef } = useStage();
 
-  const toTop = (event) => {
+  const toTop = (event: MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     const lenis = lenisRef?.current;
     if (lenis) lenis.scrollTo(0, { duration: 1.6 });

@@ -5,7 +5,10 @@ import { useFitText } from "~/hooks/useFitText";
 import RevealText from "~/components/RevealText";
 
 export default function Contact() {
-  const { ref: mailRef, boxRef: mailBoxRef } = useFitText({
+  const { ref: mailRef, boxRef: mailBoxRef } = useFitText<
+    HTMLAnchorElement,
+    HTMLDivElement
+  >({
     target: 0.96,
     max: 1,
   });

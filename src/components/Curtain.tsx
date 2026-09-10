@@ -1,10 +1,18 @@
 "use client";
 
+import type { CurtainPhase } from "~/hooks/useRouteCurtain";
+
+type CurtainProps = {
+  phase: CurtainPhase;
+  instant: boolean;
+  label: string;
+};
+
 /**
  * The curtain itself. It names where you are going while it covers — the
  * one beat in the transition where there is nothing else to look at.
  */
-export default function Curtain({ phase, instant, label }) {
+export default function Curtain({ phase, instant, label }: CurtainProps) {
   return (
     <div
       className="group bg-ink text-paper ease-site-in-out-expo pointer-events-none fixed inset-0 z-[95] grid translate-y-full place-items-center transition-transform duration-[640ms] will-change-transform data-[instant=true]:transition-none data-[phase=cover]:[pointer-events:all] data-[phase=cover]:translate-y-0 data-[phase=reveal]:-translate-y-full data-[phase=reveal]:duration-[780ms]"

@@ -6,12 +6,19 @@
  * no two rows in the index look alike. Replace with real project imagery
  * by swapping this component for an <img> — the aspect ratios match.
  */
+type PosterProps = {
+  tint?: string;
+  index?: string;
+  title?: string;
+  variant?: number;
+};
+
 export default function Poster({
   tint = "#C8320F",
   index = "01",
   title = "",
   variant = 0,
-}) {
+}: PosterProps) {
   const v = Number(variant) % 5;
   const paper = "#F6F4EF";
   const ink = "#14110F";

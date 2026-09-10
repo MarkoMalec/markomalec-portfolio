@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef } from "react";
+import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import type { SplitText } from "gsap/SplitText";
 import {
   gsap,
   ScrollTrigger,
@@ -10,6 +12,47 @@ import {
   DUR,
 } from "~/lib/motion";
 import { useStage } from "~/lib/stage";
+
+type RevealKind = "lines" | "words" | "chars";
+
+type RevealVars = {
+  delay: number;
+  stagger: number | gsap.StaggerVars | undefined;
+  duration: number | undefined;
+  ease: string | gsap.EaseFunction;
+  travel: number | undefined;
+  start: string;
+};
+
+type RevealHandle = {
+  tween: gsap.core.Tween | null;
+  trigger: ScrollTrigger | null;
+  armed: boolean;
+  arm(): void;
+  teardown(): void;
+};
+
+type RevealState = {
+  markup: string;
+  kind: RevealKind;
+  routeKey: string;
+  handle: RevealHandle | null;
+};
+
+type RevealTextProps = Omit<ComponentPropsWithoutRef<"span">, "children"> & {
+  children?: ReactNode;
+  /** Lines are the default; pass 'words' or 'chars' for deliberate effects. */
+  by?: string;
+  /** Seconds before the first cell moves. */
+  delay?: number;
+  /** Seconds between cells, or a GSAP stagger object for finer control. */
+  stagger?: number | gsap.StaggerVars;
+  duration?: number;
+  ease?: string | gsap.EaseFunction;
+  travel?: number;
+  start?: string;
+  className?: string;
+};
 
 /**
  * Masked text reveal.
@@ -60,16 +103,24 @@ import { useStage } from "~/lib/stage";
  * another 23%, the statement's 0.16em over 0.92 is 17%. Anything less and the
  * top of a character shows through the padding before it starts to rise.
  */
-const TRAVEL = { lines: 112, words: 124, chars: 128 };
+const TRAVEL: Record<RevealKind, number> = {
+  lines: 112,
+  words: 124,
+  chars: 128,
+};
 
-const STAGGER = {
+const STAGGER: Record<RevealKind, number | gsap.StaggerVars> = {
   lines: 0.11,
   words: { amount: 0.5, from: "start" },
   chars: 0.038,
 };
-const DURATION = { lines: 0.9, words: 0.9, chars: DUR.reveal };
+const DURATION: Record<RevealKind, number> = {
+  lines: 0.9,
+  words: 0.9,
+  chars: DUR.reveal,
+};
 
-const KINDS = {
+const KINDS: Record<string, RevealKind> = {
   line: "lines",
   lines: "lines",
   word: "words",
@@ -85,7 +136,11 @@ const KINDS = {
  * Returns null if there was nothing to animate, having left the readable
  * source exactly as it found it.
  */
-function attachTrigger(handle, host, vars) {
+function attachTrigger(
+  handle: RevealHandle,
+  host: HTMLElement,
+  vars: RevealVars,
+) {
   handle.trigger?.kill();
   handle.trigger = null;
   if (!handle.armed || !handle.tween) return;
@@ -106,7 +161,13 @@ function attachTrigger(handle, host, vars) {
   });
 }
 
-function carve(host, source, markup, kind, vars) {
+function carve(
+  host: HTMLElement,
+  source: HTMLElement,
+  markup: string,
+  kind: RevealKind,
+  vars: RevealVars,
+): RevealHandle | null {
   // Interactive controls must remain the real, visible DOM. Cloning them
   // into an aria-hidden animation stage would create hidden focus targets.
   if (source.querySelector("a, button, input, select, textarea, [tabindex]"))
@@ -119,9 +180,9 @@ function carve(host, source, markup, kind, vars) {
   stage.innerHTML = markup;
   host.appendChild(stage);
 
-  let split = null;
-  let context = null;
-  const handle = {
+  let split = null as SplitText | null;
+  let context: gsap.Context | null = null;
+  const handle: RevealHandle = {
     tween: null,
     trigger: null,
     armed: false,
@@ -152,7 +213,8 @@ function carve(host, source, markup, kind, vars) {
         // Line boundaries depend on the rendered width and loaded fonts.
         // SplitText rebuilds only line-based instances when either changes.
         autoSplit: kind === "lines",
-        onSplit(self) {
+        // eslint-disable-next-line @typescript-eslint/no-misused-promises
+        onSplit(self: SplitText) {
           const cells = self[kind];
           if (!cells.length) return null;
 
@@ -203,11 +265,8 @@ function carve(host, source, markup, kind, vars) {
 
 export default function RevealText({
   children,
-  /** Lines are the default; pass 'words' or 'chars' for deliberate effects. */
   by = "lines",
-  /** Seconds before the first cell moves. */
   delay = 0,
-  /** Seconds between cells, or a GSAP stagger object for finer control. */
   stagger,
   duration,
   ease = EASE.outExpo,
@@ -215,18 +274,25 @@ export default function RevealText({
   start = "top 88%",
   className = "",
   ...rest
-}) {
-  const hostRef = useRef(null);
-  const sourceRef = useRef(null);
-  const stateRef = useRef(null);
+}: RevealTextProps) {
+  const hostRef = useRef<HTMLSpanElement | null>(null);
+  const sourceRef = useRef<HTMLSpanElement | null>(null);
+  const stateRef = useRef<RevealState | null>(null);
 
   const { ready, reduced, routeKey } = useStage();
-  const kind = KINDS[by] || "lines";
+  const kind = KINDS[by] ?? "lines";
 
   // Tuning is read at carve time and never depended on. An inline object for
   // `stagger` is a new reference every render; through a ref it cannot
   // provoke a re-split, which would restart the animation mid-flight.
-  const vars = useRef(null);
+  const vars = useRef<RevealVars>({
+    delay,
+    stagger,
+    duration,
+    ease,
+    travel,
+    start,
+  });
   vars.current = { delay, stagger, duration, ease, travel, start };
 
   // Deliberately dependency-free. What decides whether to re-carve is the
@@ -243,10 +309,9 @@ export default function RevealText({
     const markup = reduced ? "" : source.innerHTML.trim();
     const previous = stateRef.current;
     const stale =
-      !previous ||
-      previous.markup !== markup ||
-      previous.kind !== kind ||
-      previous.routeKey !== routeKey;
+      previous?.markup !== markup ||
+      previous?.kind !== kind ||
+      previous?.routeKey !== routeKey;
 
     if (stale) {
       previous?.handle?.teardown();
@@ -256,7 +321,7 @@ export default function RevealText({
       stateRef.current = { markup, kind, routeKey, handle };
     }
 
-    const { handle } = stateRef.current;
+    const handle = stateRef.current?.handle;
     if (!handle || handle.armed || !ready) return;
     handle.arm();
   });

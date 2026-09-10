@@ -1,6 +1,14 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import type { RefObject } from "react";
+
+import type { HeroFluidSimulation } from "~/components/HeroFluidSimulation";
+
+type HeroFluidProps = {
+  targetRef: RefObject<HTMLElement | null>;
+  enabled?: boolean;
+};
 
 // The original ink-inversion effect, confined to the existing hero.
 const CONFIG = {
@@ -18,8 +26,11 @@ const CONFIG = {
   inkColor: 0xffffff,
 };
 
-export default function HeroFluid({ targetRef, enabled = true }) {
-  const canvasRef = useRef(null);
+export default function HeroFluid({
+  targetRef,
+  enabled = true,
+}: HeroFluidProps) {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -27,7 +38,7 @@ export default function HeroFluid({ targetRef, enabled = true }) {
     if (!canvas || !target || !enabled) return undefined;
 
     const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    let simulation;
+    let simulation = undefined as HeroFluidSimulation | undefined;
     let disposed = false;
     let generation = 0;
 
@@ -50,12 +61,14 @@ export default function HeroFluid({ targetRef, enabled = true }) {
       }
     };
 
-    sync();
-    pointer.addEventListener("change", sync);
+    const onPointerChange = () => void sync();
+
+    void sync();
+    pointer.addEventListener("change", onPointerChange);
     return () => {
       disposed = true;
       generation++;
-      pointer.removeEventListener("change", sync);
+      pointer.removeEventListener("change", onPointerChange);
       simulation?.dispose();
     };
   }, [targetRef, enabled]);

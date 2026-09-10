@@ -22,7 +22,7 @@ export default function Hero() {
   const { ready, reduced } = useStage();
   const [line1, line2] = identity.nameLines;
   const state = ready ? "is-revealed" : "";
-  const heroRef = useRef(null);
+  const heroRef = useRef<HTMLElement | null>(null);
 
   // How much vertical room the name may take: the viewport, less everything
   // else in the hero. Measured from the siblings rather than the hero's own
@@ -31,21 +31,26 @@ export default function Hero() {
     // Phones may grow beyond one screen; legible display type comes first.
     if (window.matchMedia("(max-width: 47.99em)").matches) return 0;
     const hero = heroRef.current;
-    const top = hero?.querySelector(".hero__top");
+    const top = hero?.querySelector<HTMLElement>(".hero__top");
     if (!hero || !top) return 0;
     const gap = parseFloat(getComputedStyle(top).rowGap) || 0;
     let siblings = gap * Math.max(0, top.children.length - 1);
     for (const child of top.children) {
       if (!child.classList.contains("hero__name"))
-        siblings += child.offsetHeight;
+        siblings += (child as HTMLElement).offsetHeight;
     }
-    const foot = hero.querySelector(".hero__foot")?.offsetHeight || 0;
+    const foot =
+      hero.querySelector<HTMLElement>(".hero__foot")?.offsetHeight ?? 0;
     const cs = getComputedStyle(hero);
     const pad = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
     return window.innerHeight - siblings - foot - pad - 12;
   }, []);
 
-  const { ref: nameRef } = useFitText({ target: 0.99, max: 3, roomPx });
+  const { ref: nameRef } = useFitText<HTMLHeadingElement>({
+    target: 0.99,
+    max: 3,
+    roomPx,
+  });
 
   return (
     <header

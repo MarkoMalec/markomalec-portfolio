@@ -3,12 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { identity } from "~/data/site";
 
+type PreloaderProps = {
+  onDone?: () => void;
+  reduced: boolean;
+};
+
 /**
  * The counter is not decorative theatre: it holds the hero's reveal until
  * fonts are ready, so the name never repaints at a different width.
  * With reduced motion it resolves immediately.
  */
-export default function Preloader({ onDone, reduced }) {
+export default function Preloader({ onDone, reduced }: PreloaderProps) {
   const [count, setCount] = useState(0);
   const [done, setDone] = useState(false);
   const firedRef = useRef(false);
@@ -40,11 +45,11 @@ export default function Preloader({ onDone, reduced }) {
       ? document.fonts.ready
       : Promise.resolve();
     let fontsDone = false;
-    fontsReady.then(() => {
+    void fontsReady.then(() => {
       fontsDone = true;
     });
 
-    const tick = (now) => {
+    const tick = (now: number) => {
       const elapsed = now - start;
       // Race to 92, then wait for fonts before completing.
       const ceiling = fontsDone && elapsed > minimum ? 100 : 92;

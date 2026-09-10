@@ -21,12 +21,18 @@ const MAX_FACTOR = 8;
 // Below this the reading is noise, not a decision — hold the last direction.
 const FLIP_THRESHOLD = 0.02;
 
-const clamp = (min, max, v) => Math.min(max, Math.max(min, v));
+const clamp = (min: number, max: number, v: number) =>
+  Math.min(max, Math.max(min, v));
 
 // Fold a value back into [min, max) so the track loops without drifting.
-const wrap = (min, max, v) => {
+const wrap = (min: number, max: number, v: number) => {
   const range = max - min;
   return ((((v - min) % range) + range) % range) + min;
+};
+
+type MarqueeProps = {
+  items: string[];
+  speed?: number;
 };
 
 /**
@@ -34,9 +40,9 @@ const wrap = (min, max, v) => {
  * and it accelerates, scroll up and it reverses. The motion is tied to the
  * user's own input, which is what stops it reading as decoration.
  */
-export default function Marquee({ items, speed = 0.045 }) {
+export default function Marquee({ items, speed = 0.045 }: MarqueeProps) {
   const { reduced, scrollRef } = useStage();
-  const trackRef = useRef(null);
+  const trackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const track = trackRef.current;
@@ -45,8 +51,8 @@ export default function Marquee({ items, speed = 0.045 }) {
     // One copy's width — the distance after which the track repeats.
     let width = 0;
     const measure = () => {
-      width =
-        track.firstElementChild?.offsetWidth || track.scrollWidth / 2 || 0;
+      const copy = track.firstElementChild as HTMLElement | null;
+      width = (copy ? copy.offsetWidth : 0) || track.scrollWidth / 2 || 0;
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -63,7 +69,7 @@ export default function Marquee({ items, speed = 0.045 }) {
     let last = performance.now();
     let frame = 0;
 
-    const loop = (now) => {
+    const loop = (now: number) => {
       frame = requestAnimationFrame(loop);
       const dt = clamp(1, 48, now - last);
       last = now;
@@ -112,7 +118,7 @@ export default function Marquee({ items, speed = 0.045 }) {
     };
   }, [speed, reduced, scrollRef]);
 
-  const group = (key) => (
+  const group = (key: string) => (
     <div
       className="wdth-wide flex items-center gap-[clamp(1.5rem,4vw,3.5rem)] pr-[clamp(1.5rem,4vw,3.5rem)] text-[clamp(1.5rem,3.6vw,3.25rem)] leading-none font-bold tracking-[-0.03em] whitespace-nowrap uppercase"
       key={key}

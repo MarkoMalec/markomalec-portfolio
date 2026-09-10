@@ -2,18 +2,26 @@
 
 import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { PointerEvent } from "react";
 
 import Poster from "~/components/Poster";
 import RevealText from "~/components/RevealText";
 import TransitionLink from "~/components/TransitionLink";
 import { projects } from "~/data/site";
+import type { Project } from "~/data/site";
 import { useLerpFollow } from "~/hooks/useLerp";
+import type { Point } from "~/hooks/useLerp";
 import { useStage } from "~/lib/stage";
 
 // The preview never occupies more than a slim lane, on either layout.
 const PREVIEW_SIZES = "(max-width: 61.99em) 44vw, 300px";
 
-function ProjectPreview({ project, loading = "eager" }) {
+type ProjectPreviewProps = {
+  project: Project;
+  loading?: "eager" | "lazy";
+};
+
+function ProjectPreview({ project, loading = "eager" }: ProjectPreviewProps) {
   return project.cover ? (
     <Image
       className="block h-full w-full object-cover"
@@ -35,7 +43,7 @@ function ProjectPreview({ project, loading = "eager" }) {
   );
 }
 
-function setFillDirection(event) {
+function setFillDirection(event: PointerEvent<HTMLLIElement>) {
   const row = event.currentTarget;
   const { top, height } = row.getBoundingClientRect();
   row.style.setProperty(
@@ -46,10 +54,10 @@ function setFillDirection(event) {
 
 export default function Work() {
   const { reduced } = useStage();
-  const [activeId, setActiveId] = useState(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const [scrollPreviews, setScrollPreviews] = useState(false);
-  const [scrollActiveId, setScrollActiveId] = useState(null);
-  const listRef = useRef(null);
+  const [scrollActiveId, setScrollActiveId] = useState<string | null>(null);
+  const listRef = useRef<HTMLUListElement | null>(null);
 
   useEffect(() => {
     const media = window.matchMedia(
@@ -70,8 +78,8 @@ export default function Work() {
       return undefined;
     }
 
-    const rows = Array.from(listRef.current.children);
-    let observer;
+    const rows = Array.from(listRef.current!.children) as HTMLElement[];
+    let observer!: IntersectionObserver;
 
     const observe = () => {
       observer?.disconnect();
@@ -84,7 +92,7 @@ export default function Work() {
             const rect = item.getBoundingClientRect();
             return rect.top <= line && rect.bottom > line;
           });
-          setScrollActiveId(row?.dataset.projectId || null);
+          setScrollActiveId(row?.dataset.projectId ?? null);
         },
         {
           rootMargin: `-${line}px 0px -${window.innerHeight - line - 1}px 0px`,
@@ -105,7 +113,7 @@ export default function Work() {
   // right, so it never lands on top of the title you are reading.
   const peekMap = useMemo(
     () =>
-      ({ x, y }) => {
+      ({ x, y }: Point): Point => {
         const w = window.innerWidth;
         return { x: Math.min(Math.max(x + 200, w * 0.54), w - 190), y };
       },
@@ -116,7 +124,7 @@ export default function Work() {
     !reduced && !scrollPreviews,
     peekMap,
   );
-  const activeProject = projects.find((p) => p.id === activeId) || null;
+  const activeProject = projects.find((p) => p.id === activeId) ?? null;
 
   return (
     <section
