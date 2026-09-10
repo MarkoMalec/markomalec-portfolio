@@ -3,8 +3,10 @@ import type { Metadata } from "next";
 import { identity, projects } from "~/data/site";
 import type { Project } from "~/data/site";
 
+const CONFIGURED_SITE_URL = process.env.NEXT_PUBLIC_SITE_URL?.trim() ?? "";
+
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://markomalec.com"
+  CONFIGURED_SITE_URL || "https://markomalec.com"
 ).replace(/\/$/, "");
 
 type SeoImage = {
