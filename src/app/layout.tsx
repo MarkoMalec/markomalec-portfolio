@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 
 import AppShell from "~/components/AppShell";
 import { SITE_URL } from "~/lib/seo";
+import Script from "next/script";
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -73,6 +74,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             Reach Marko directly at info@markomalec.com.
           </p>
         </noscript>
+        <Script
+          src="https://app.smartsiteassistant.com/embed.js"
+          data-key="pk_2eadfd06efeda9579190a488038fffb5"
+          async
+        ></Script>
       </body>
     </html>
   );
