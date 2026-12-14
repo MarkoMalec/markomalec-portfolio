@@ -1,33 +1,42 @@
 import "~/styles/globals.css";
 
 import type { Metadata, Viewport } from "next";
-import { Archivo, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import type { ReactNode } from "react";
 
 import AppShell from "~/components/AppShell";
 import { SITE_URL } from "~/lib/seo";
 import Script from "next/script";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  // The width axis is part of the design system, not a generic stretch.
-  axes: ["wdth"],
+// Self-hosted (latin subset, from Fontsource) so the build never depends on
+// Google Fonts, whose extensionless file URLs crash next/font/google in 15.5.
+const archivo = localFont({
+  // Variable on both weight and width: the width axis is part of the design
+  // system, not a generic stretch.
+  src: "../fonts/archivo-latin-wdth-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
   display: "swap",
   variable: "--font-archivo",
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
+const instrumentSerif = localFont({
   // The accent face is only ever set in italic.
+  src: "../fonts/instrument-serif-latin-400-italic.woff2",
+  weight: "400",
   style: "italic",
   display: "swap",
+  adjustFontFallback: "Times New Roman",
   variable: "--font-instrument-serif",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: [
+    { path: "../fonts/jetbrains-mono-latin-400-normal.woff2", weight: "400" },
+    { path: "../fonts/jetbrains-mono-latin-500-normal.woff2", weight: "500" },
+  ],
+  style: "normal",
   display: "swap",
   adjustFontFallback: false,
   variable: "--font-jetbrains-mono",

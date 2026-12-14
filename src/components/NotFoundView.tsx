@@ -16,11 +16,11 @@ export default function NotFoundView() {
       </h1>
       <p className="text-site-body-lg leading-site-relaxed text-secondary-ink max-w-[var(--measure-wide)]">
         The link may be old, or the case study may have been withdrawn at a
-        client&rsquo;s request. The five that are public are all one click away.
+        client&rsquo;s request. Every public case study is one click away.
       </p>
       <TransitionLink
         className="group font-site-mono text-site-micro tracking-site-caps text-secondary-ink wdth-reset ease-site-out-quart hover:text-minium inline-flex items-center gap-[0.6rem] leading-none font-normal uppercase transition-colors duration-[var(--dur-base)]"
-        href="/#work"
+        href="/work"
         data-cursor="link"
       >
         <span
@@ -29,7 +29,7 @@ export default function NotFoundView() {
         >
           ←
         </span>{" "}
-        Back to selected work
+        Browse all projects
       </TransitionLink>
     </section>
   );

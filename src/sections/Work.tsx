@@ -7,7 +7,7 @@ import type { PointerEvent } from "react";
 import Poster from "~/components/Poster";
 import RevealText from "~/components/RevealText";
 import TransitionLink from "~/components/TransitionLink";
-import { projects } from "~/data/site";
+import { FEATURED_COUNT, projects } from "~/data/site";
 import type { Project } from "~/data/site";
 import { useLerpFollow } from "~/hooks/useLerp";
 import type { Point } from "~/hooks/useLerp";
@@ -51,6 +51,8 @@ function setFillDirection(event: PointerEvent<HTMLLIElement>) {
     event.clientY < top + height / 2 ? "0%" : "100%",
   );
 }
+
+const featured = projects.slice(0, FEATURED_COUNT);
 
 export default function Work() {
   const { reduced } = useStage();
@@ -141,12 +143,12 @@ export default function Work() {
             <RevealText>Selected Work</RevealText>
           </span>
           <span className="ml-auto">
-            <RevealText>{projects.length} projects</RevealText>
+            <RevealText>{`${featured.length} of ${projects.length} projects`}</RevealText>
           </span>
         </div>
 
         <ul className="border-rule-strong" ref={listRef}>
-          {projects.map((project) => {
+          {featured.map((project) => {
             const isActive = activeId === project.id;
             return (
               <li
@@ -218,6 +220,22 @@ export default function Work() {
             );
           })}
         </ul>
+
+        <div className="px-gutter mt-s7 flex">
+          <TransitionLink
+            className="group border-ink font-site-mono text-site-micro tracking-site-caps wdth-reset ease-site-out-quart hover:bg-ink hover:text-paper inline-flex items-center gap-[0.8rem] border px-[1.6rem] py-[1.1rem] leading-none font-normal uppercase transition-colors duration-[var(--dur-base)]"
+            href="/work"
+            data-cursor="link"
+          >
+            View all {projects.length} projects
+            <span
+              className="ease-site-out-expo transition-transform duration-[var(--dur-base)] group-hover:translate-x-1"
+              aria-hidden="true"
+            >
+              →
+            </span>
+          </TransitionLink>
+        </div>
       </div>
 
       {/* cursor-trailing preview — decorative, desktop only */}

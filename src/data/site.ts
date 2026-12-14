@@ -1,9 +1,8 @@
 /* ============================================================
    SITE CONTENT
    ------------------------------------------------------------
-   Muha Balboa and BeBest Energy are production content. The remaining
-   projects and their metrics are placeholders that demonstrate the layout
-   and should be replaced with Marko's real work before publishing.
+   Project order is display order: the home page shows the first
+   FEATURED_COUNT, /work shows them all.
    ============================================================ */
 
 export type Identity = {
@@ -196,261 +195,10 @@ export const manifesto: Manifesto = {
   ],
 };
 
+/** How many of `projects` the home page lists before “View all projects”. */
+export const FEATURED_COUNT = 4;
+
 export const projects: Project[] = [
-  {
-    id: "muha-balboa",
-    slug: "muha-balboa",
-    caseStudy: {
-      lead: "Twenty years around combat sports, six years of coaching and one direct promise: arrive as you are, leave a little stronger. Muha Balboa turns that attitude into a focused digital home for a trainer and the Ghetto3D boxing team.",
-      meta: [
-        ["Client", "Muha Balboa / Ghetto3D"],
-        ["Role", "Creative direction, design & development"],
-        ["Timeline", "2026"],
-        ["Team", "Independent project"],
-        [
-          "Live site",
-          { label: "muhabalboa.com ↗", href: "https://muhabalboa.com" },
-        ],
-      ],
-      sections: [
-        {
-          kind: "section",
-          label: "Problem",
-          title: "A fighter’s confidence without the usual gym clichés",
-          body: [
-            "Combat-sports websites often reach for the same shorthand: fluorescent accents, anonymous athletes and promises shouted in all caps. Muha’s reputation was built differently — through time in the sport, direct coaching and a gym culture where the ego stays outside.",
-            "The experience therefore had to hold two audiences at once. It needed enough edge to feel credible to active fighters, yet enough warmth to make a complete beginner comfortable taking the first step. It also had to introduce Muha the trainer and Ghetto3D the team without reducing either one to a biography or a logo.",
-          ],
-        },
-        {
-          kind: "figure",
-          src: "/assets/work/muhabalboa/muhabalboa1.webp",
-          alt: "Muha Balboa homepage with oversized sand typography over boxing footage",
-          width: 2880,
-          height: 1622,
-          caption:
-            "Opening round — immediate identity, motion and a clear human presence",
-        },
-        {
-          kind: "section",
-          label: "Approach",
-          title: "Build the page like a training session",
-          body: [
-            "The one-page structure follows the rhythm of a round: setup, acceleration, recovery, repeat. Each section carries a single idea, expressed through short Croatian copy, oversized typography and documentary imagery from the gym. Visitors meet Muha, understand the Ghetto3D attitude, choose a training path and reach the contact point without leaving the flow.",
-            "Motion supplies tempo rather than decoration. The opening film establishes atmosphere; tickers and velocity text create momentum; masked reveals and a circular menu mark transitions; and the draggable gallery slows the pace long enough for the real training culture to come through.",
-          ],
-        },
-        {
-          kind: "mediaGroup",
-          caption:
-            "Choosing a round — direct service language instead of a conventional sales grid",
-          images: [
-            {
-              src: "/assets/work/muhabalboa/muhabalboa7.webp",
-              alt: "Muha Balboa training section headed What are we doing today",
-              width: 2880,
-              height: 1622,
-            },
-            {
-              src: "/assets/work/muhabalboa/muhabalboa6.webp",
-              alt: "Four Muha Balboa training options arranged as an editorial menu",
-              width: 2880,
-              height: 1622,
-            },
-          ],
-        },
-        {
-          kind: "palette",
-          label: "Colour system",
-          title: "Warm enough to invite. Strong enough to fight.",
-          body: "Sand and ink carry most of the experience, replacing sterile white and absolute black with a warmer, more tactile contrast. Ring Green grounds photography and long dark sections; Fight Red is held back for active moments, emphasis and the lines that need to land hardest. Warm Tan bridges the intro into the main page, keeping the system physical without imitating a literal boxing gym.",
-          colors: [
-            {
-              name: "Warm Sand",
-              hex: "#E1C7AC",
-              role: "Primary ground and light typography",
-            },
-            {
-              name: "Ink Black",
-              hex: "#1F1F1F",
-              role: "Display type, navigation and dark sections",
-            },
-            {
-              name: "Fight Red",
-              hex: "#C44536",
-              role: "Emphasis, progress and interaction",
-            },
-            {
-              name: "Ring Green",
-              hex: "#383E32",
-              role: "Secondary ground and image overlays",
-            },
-            {
-              name: "Warm Tan",
-              hex: "#CEA780",
-              role: "Intro and transitional surfaces",
-            },
-          ],
-          note: "Pure black and white are reserved for media masks, shadows and small icon details. The menu progress ring is normalized to the primary #C44536 red so the system keeps one intentional signal colour.",
-        },
-        {
-          kind: "mediaGroup",
-          tone: "dark",
-          caption:
-            "Ghetto3D — an attitude explained in words, then owned at full scale",
-          images: [
-            {
-              src: "/assets/work/muhabalboa/muhabalboa8.webp",
-              alt: "Ghetto3D story section with the statement It is not an address, it is an attitude",
-              width: 2880,
-              height: 1622,
-            },
-            {
-              src: "/assets/work/muhabalboa/muhabalboa9.webp",
-              alt: "Oversized Ghetto3D Boxing Team wordmark on an ink-black background",
-              width: 2880,
-              height: 1622,
-            },
-          ],
-        },
-        {
-          kind: "typography",
-          label: "Typography",
-          title: "Impact, then control",
-          body: "The typography works as a two-part rhythm. Pilat Condensed brings the compression and force of a fight poster; Inter Tight keeps the smaller voice precise, contemporary and easy to scan. A neutral system sans is used only inside the moving marquee, where clarity matters more than brand theatre.",
-          fonts: [
-            {
-              name: "Pilat Condensed",
-              styles: "Heavy / Bold",
-              role: "Oversized headlines, navigation, statements and calls to action",
-              sample: "ONE MORE ROUND",
-              voice: "display",
-            },
-            {
-              name: "Inter Tight",
-              styles: "Variable",
-              role: "Body copy, labels, metadata, controls and supporting text",
-              sample: "Technique. Focus. Timing.",
-              voice: "body",
-            },
-            {
-              name: "System sans",
-              styles: "Utility",
-              role: "The main scrolling marquee",
-              sample: "BOXING · FITNESS · HIIT",
-              voice: "utility",
-            },
-          ],
-        },
-        {
-          kind: "mediaGroup",
-          caption:
-            "Experience as proof — the coach, the work and the moments between rounds",
-          images: [
-            {
-              src: "/assets/work/muhabalboa/muhabalboa10.webp",
-              alt: "Muha Balboa portrait beside a statement about twenty years in combat sports",
-              width: 2880,
-              height: 1620,
-            },
-            {
-              src: "/assets/work/muhabalboa/muhabalboa5.webp",
-              alt: "Dark documentary training gallery with boxing and MMA photographs",
-              width: 2880,
-              height: 1622,
-            },
-          ],
-        },
-        {
-          kind: "section",
-          label: "Build",
-          title: "A cinematic surface with a lightweight core",
-          body: [
-            "Astro renders the essential story as resilient HTML, while focused interactive components take over only where the experience needs movement. GSAP and ScrollTrigger choreograph the hero, section reveals, menu transitions and horizontal moments without turning the page into one monolithic animation.",
-            "The interface keeps the same hierarchy on smaller screens instead of collapsing into a generic mobile layout. Type scales down, content reorders and the gallery becomes swipe-first, but the pace and visual confidence remain intact. Reduced-motion and keyboard-friendly controls keep the expressive layer from becoming a barrier.",
-          ],
-        },
-        {
-          kind: "mobileShowcase",
-          label: "Responsive direction",
-          title: "Same corner. Smaller canvas.",
-          caption:
-            "Training paths, documentary gallery and the final contact remain direct on mobile — without losing the oversized type or the visual rhythm.",
-          images: [
-            {
-              src: "/assets/work/muhabalboa/muhabalboa2.webp",
-              alt: "Mobile Muha Balboa training menu",
-              width: 780,
-              height: 1688,
-            },
-            {
-              src: "/assets/work/muhabalboa/muhabalboa3.webp",
-              alt: "Mobile Muha Balboa documentary gallery",
-              width: 780,
-              height: 1688,
-            },
-            {
-              src: "/assets/work/muhabalboa/muhabalboa4.webp",
-              alt: "Mobile Muha Balboa footer and contact area",
-              width: 780,
-              height: 1688,
-            },
-          ],
-        },
-        {
-          kind: "quote",
-          text: "The site needed to hit hard without ever making a beginner feel small.",
-          attrib: "Marko Malec",
-        },
-        {
-          kind: "figure",
-          src: "/assets/work/muhabalboa/muhabalboa11.webp",
-          alt: "Muha Balboa contact section inviting visitors to message Ghetto3D",
-          width: 2880,
-          height: 1620,
-          caption:
-            "The last round becomes the first step — one clear invitation to get in touch",
-        },
-        {
-          kind: "section",
-          label: "Outcome",
-          title: "A site that behaves like the coach it represents",
-          body: [
-            "The finished experience is direct, demanding and approachable in equal measure. Four training paths turn a broad offer into clear starting points, while the 12-part gallery gives the claims a documentary backbone instead of relying on polished campaign imagery alone.",
-            "Most importantly, the final call to action does not overcomplicate the relationship. Visitors are invited to send a message, explain what they want to train and choose the right tempo together — the same personal approach the site establishes from its first frame.",
-          ],
-        },
-      ],
-      results: [
-        ["Experience", "One continuous story"],
-        ["Training paths", "4 clear entries"],
-        ["Gallery", "12 training moments"],
-        ["Delivery", "Design + development"],
-      ],
-    },
-    index: "01",
-    title: "Muha Balboa",
-    discipline: "Brand Website",
-    year: "2026",
-    role: "Design & Development",
-    tint: "#C44536",
-    url: "https://muhabalboa.com",
-    cover: {
-      src: "/assets/work/muhabalboa/muhabalboa10.webp",
-      position: "left center",
-      width: 2880,
-      height: 1620,
-    },
-    summary:
-      "A cinematic one-page identity for Muha Balboa and Ghetto3D Boxing Team — balancing the credibility of twenty years in combat sports with an invitation that feels equally open to beginners, recreational athletes and active fighters.",
-    facts: [
-      ["Client", "Muha Balboa / Ghetto3D Boxing Team"],
-      ["Scope", "Creative direction, UX/UI, motion and development"],
-      ["Audience", "Beginners, recreational athletes and fighters"],
-      ["Format", "Responsive one-page brand experience"],
-    ],
-    stack: ["Astro 5", "React", "Tailwind CSS", "GSAP", "Vercel"],
-  },
   {
     id: "bebest-energy",
     slug: "bebest-energy",
@@ -722,7 +470,7 @@ export const projects: Project[] = [
         ["Languages", "Croatian + English"],
       ],
     },
-    index: "02",
+    index: "01",
     title: "BeBest Energy",
     discipline: "Brand & E-commerce",
     year: "2026",
@@ -730,10 +478,10 @@ export const projects: Project[] = [
     tint: "#BBA067",
     url: "https://bebestenergy.com",
     cover: {
-      src: "/assets/work/bebestenergy/bebestenergy-fronthover.webp",
-      position: "center center",
-      width: 1264,
-      height: 1846,
+      src: "/assets/work/bebestenergy/bebest-card.webp",
+      position: "center 55%",
+      width: 1774,
+      height: 1900,
     },
     summary:
       "A complete identity and direct-to-consumer experience for a premium functional energy drink — connecting a symmetrical BB monogram, a reflection-led image world, packaging, campaign art direction and a bilingual webshop.",
@@ -746,152 +494,543 @@ export const projects: Project[] = [
     stack: ["Astro 6", "Tailwind CSS", "GSAP", "Serverless Checkout", "Vercel"],
   },
   {
-    id: "kadar",
-    slug: "kadar",
+    id: "smartsite-assistant",
+    slug: "smartsite-assistant",
     caseStudy: {
-      lead: "An independent film magazine was assembling each issue by hand in a shared document. It took a full day and broke every time two editors typed at once.",
+      lead: "Customers ask at 11 pm, on WhatsApp, in their own language. SmartSite Assistant lets agencies give every client an AI assistant that already knows the answer, and can book, quote and qualify the lead while it is at it.",
       meta: [
-        ["Client", "Kadar Magazine"],
-        ["Role", "Front-end architecture"],
-        ["Timeline", "Feb – Jun 2025"],
-        ["Team", "2 engineers"],
+        ["Client", "Self-initiated product"],
+        ["Role", "Product design & full-stack development"],
+        ["Timeline", "2026"],
+        ["Team", "Independent product"],
+        [
+          "Live site",
+          {
+            label: "smartsiteassistant.com ↗",
+            href: "https://smartsiteassistant.com",
+          },
+        ],
       ],
       sections: [
         {
           kind: "section",
           label: "Problem",
-          title: "The layout lived in someone's head",
+          title: "A chatbot is not an assistant",
           body: [
-            "Kadar publishes six issues a year, each around forty pieces. Assembly happened in a shared word processor: an editor pasted copy, another applied styles by hand, and the house typographic rules — the specific pull-quote treatment, the drop cap on features only, the em-dash convention — existed as a two-page PDF that nobody opened.",
-            "The result was an issue that took a day to assemble and looked subtly different every time, plus a reading experience on the web that was whatever the CMS theme happened to do.",
+            "Most website chat widgets answer from a script and hand everything else to a contact form. Small businesses miss the questions that arrive after hours, and agencies have no good way to offer something better under their own brand.",
+            "The product had to be white-label from the first line of code: one agency, many clients, each with its own assistant, knowledge and tools, and clear limits on what an assistant may do without asking.",
           ],
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/smartsite/smartsite-hero.webp",
+          alt: "SmartSite Assistant homepage with the headline “Every question answered. Every lead caught.” beside a WhatsApp booking conversation",
+          width: 2880,
+          height: 1800,
+          aspect: "8 / 5",
+          caption:
+            "The pitch in one frame: a real question, a real answer, a booking at the end.",
         },
         {
           kind: "section",
           label: "Approach",
-          title: "Encode the house style as blocks",
+          title: "Agents that act, but ask first",
           body: [
-            "Instead of a general-purpose editor, Kadar has exactly the blocks the magazine uses: standfirst, body, pull quote, still, credit block, interview turn. Each one carries the house typographic rules with it, so an editor cannot produce an off-style pull quote by accident because there is no way to express one.",
-            "The reading experience was designed against the print issue rather than against other websites. No infinite scroll, no interstitials, no autoplay, no related-content rail. A piece ends, and then there is one link to the next piece in the issue.",
-            "The editor is collaborative but deliberately not real-time character-by-character — pieces are locked at the block level while someone is in them, which matched how the team already worked and avoided a category of conflict resolution nobody wanted to debug.",
+            "Each assistant learns from the client’s website and documents, and answers with their own prices, opening hours and services. Questions it cannot answer surface as knowledge gaps for the team to fill.",
+            "Tools turn answers into outcomes: finding a free slot in Google Calendar, building a quote from the price list, moving a lead through the pipeline. Anything that leaves the conversation — an email, an update in another system — waits for the customer’s yes or the team’s approval.",
           ],
         },
         {
-          kind: "quote",
-          text: "They did not need a better word processor. They needed a smaller one that only knew how to make their magazine.",
-          attrib: "Marko Malec",
-        },
-        {
-          kind: "figure",
-          caption: "Block set — the six shapes an issue is made of",
-          variant: 2,
+          kind: "mediaGroup",
+          images: [
+            {
+              src: "/assets/work/smartsite/smartsite-workflow.webp",
+              alt: "Visual workflow editor routing a bakery assistant’s requests into ordering, answering and hand-off branches",
+              width: 1440,
+              height: 1013,
+              aspect: "1440 / 1013",
+            },
+            {
+              src: "/assets/work/smartsite/smartsite-2.webp",
+              alt: "SmartSite section showing multilingual WhatsApp questions answered at night over a dotted globe",
+              width: 2880,
+              height: 1800,
+              aspect: "1440 / 1013",
+            },
+          ],
+          caption:
+            "Behind the chat: a visual workflow editor, and assistants that reply in the language the customer writes in.",
         },
         {
           kind: "section",
-          label: "Outcome",
-          title: "Forty minutes, not a day",
+          label: "Delivery",
+          title: "One line to install, one inbox to run",
           body: [
-            "Issue assembly went from roughly a working day to forty minutes, and the typographic drift disappeared entirely because it was no longer possible to introduce.",
-            "Average reading time per piece rose 34% across the two issues after launch. The editors attribute most of that to removing the related-content rail, which is the kind of finding that is hard to argue with and easy to forget.",
+            "A single script tag puts the chat on any website, and WhatsApp conversations arrive in the same inbox. The team can read along, step in when it matters and hand the conversation back.",
           ],
         },
       ],
       results: [
-        ["Issue assembly", "1 day → 40 min"],
-        ["Reading time", "+34%"],
-        ["Blocks in the system", "6"],
-        ["Typographic drift", "Structurally impossible"],
+        ["Channels", "Website chat + WhatsApp"],
+        ["Install", "1 line of code"],
+        ["Availability", "24/7, any language"],
+        ["Model", "Multi-tenant, white-label"],
+      ],
+    },
+    index: "02",
+    title: "SmartSite Assistant",
+    discipline: "AI SaaS Platform",
+    year: "2026",
+    role: "Product Design & Full-Stack",
+    tint: "#5B7BB2",
+    url: "https://smartsiteassistant.com",
+    cover: {
+      src: "/assets/work/smartsite/smartsite-card.webp",
+      position: "center center",
+      width: 1336,
+      height: 986,
+    },
+    summary:
+      "A white-label SaaS platform for agencies to run branded AI assistants for their clients — trained on each business, live on the website and WhatsApp, and able to book, quote and qualify leads with human approval.",
+    facts: [
+      ["Client", "Self-initiated product"],
+      ["Scope", "Product design, full-stack development, AI agents"],
+      ["Audience", "Agencies and the small businesses they serve"],
+      ["Format", "Multi-tenant SaaS + embeddable chat"],
+    ],
+    stack: [
+      "Multi-tenant SaaS",
+      "AI agents",
+      "Knowledge bases",
+      "WhatsApp",
+      "Google Calendar",
+    ],
+  },
+  {
+    id: "sloth",
+    slug: "sloth",
+    caseStudy: {
+      lead: "Most booking software is built for the calendar, not for the person trying to find a free slot. Sloth starts from the other side: search for a service and a city, pick a time, done. The salon works from the same schedule the customer booked into.",
+      meta: [
+        ["Client", "Sloth"],
+        ["Role", "Product design & full-stack development"],
+        ["Timeline", "2026"],
+        ["Team", "Independent project"],
+        ["Live site", { label: "sloth.hr ↗", href: "https://sloth.hr" }],
+      ],
+      sections: [
+        {
+          kind: "section",
+          label: "Problem",
+          title: "Two sides of the same appointment",
+          body: [
+            "Salons, barbers and studios still lose hours to the phone: confirming, moving and reminding. The tools that fix this tend to feel like back-office software, and customers notice the moment a booking form asks them to understand the business before they can book.",
+            "Sloth had to serve two audiences with one system. Customers need to find a service and a time in seconds. The business needs appointments, staff schedules and client records in one place, without double bookings.",
+          ],
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/sloth/sloth-hero.webp",
+          alt: "Sloth homepage with the headline “Vaš sljedeći termin, bez žurbe”, a sloth mascot and a service and city search bar",
+          width: 2880,
+          height: 1800,
+          aspect: "8 / 5",
+          caption:
+            "The homepage starts with the question customers actually have: what do you need, and where?",
+        },
+        {
+          kind: "section",
+          label: "Approach",
+          title: "Start with the service, end in the team’s calendar",
+          body: [
+            "The booking flow starts with a service and a location, then narrows to a person and a time. Availability is checked as the customer chooses, so the slots they see are slots the team can honour.",
+            "On the business side, appointments, shift planning, absences and the client directory share one data model. A booking made at midnight lands straight in the staff member’s schedule, and reminders go out without anyone picking up the phone.",
+          ],
+        },
+        {
+          kind: "section",
+          label: "Identity",
+          title: "Calm as a product feature",
+          body: [
+            "The name and the mascot carry the promise: bookings without the rush. Warm neutrals, a deep forest green and one orange accent keep the interface quiet, so the next step is always the most visible thing on screen.",
+          ],
+        },
+      ],
+      results: [
+        ["Booking", "Self-service, 24/7"],
+        ["Business tools", "Calendar, shifts, clients"],
+        ["Audience", "Salons, barbers, studios"],
+        ["Delivery", "Design + full-stack build"],
       ],
     },
     index: "03",
-    title: "Kadar",
-    discipline: "Editorial Platform",
-    year: "2025",
-    role: "Front-End Architecture",
-    tint: "#3E3A8C",
+    title: "Sloth",
+    discipline: "Booking Platform",
+    year: "2026",
+    role: "Product Design & Full-Stack",
+    tint: "#D86F3D",
+    url: "https://sloth.hr",
+    cover: {
+      src: "/assets/work/sloth/sloth-card.webp",
+      position: "center center",
+      width: 1336,
+      height: 986,
+    },
     summary:
-      "An independent film magazine was assembling each issue by hand in a shared document. Kadar gave them a block-based editor with real typographic control and a reading experience that respects long-form attention — no infinite scroll, no interstitials, no autoplay.",
+      "A booking platform for salons, barbers and studios in Croatia: customers find a service and a free slot in seconds, and the business runs appointments, staff schedules and client records from the same calendar.",
     facts: [
-      ["Client", "Kadar Magazine"],
-      ["Scope", "Editor architecture, reading experience, type system"],
-      ["Result", "Issue assembly: one day → forty minutes"],
-      ["Team", "Two engineers, five months"],
+      ["Client", "Sloth"],
+      ["Scope", "Product design, full-stack development"],
+      ["Audience", "Beauty and wellness businesses and their customers"],
+      ["Format", "Public booking site + business web app"],
     ],
-    stack: ["React", "ProseMirror", "Vite", "PostgreSQL", "Fly.io"],
+    stack: [
+      "Full-stack web app",
+      "Online booking",
+      "Staff scheduling",
+      "Client management",
+    ],
   },
   {
-    id: "tellus",
-    slug: "tellus",
+    id: "muha-balboa",
+    slug: "muha-balboa",
     caseStudy: {
-      lead: "Eleven agricultural sites, 1.2 million sensor readings a day, and agronomists who needed to spot an anomaly within ten seconds of opening the page.",
+      lead: "Twenty years around combat sports, six years of coaching and one direct promise: arrive as you are, leave a little stronger. Muha Balboa turns that attitude into a focused digital home for a trainer and the Ghetto3D boxing team.",
       meta: [
-        ["Client", "Agricultural research institute"],
-        ["Role", "Front-end and data visualisation"],
-        ["Timeline", "Sep – Nov 2024"],
-        ["Team", "Solo front-end"],
+        ["Client", "Muha Balboa / Ghetto3D"],
+        ["Role", "Creative direction, design & development"],
+        ["Timeline", "2026"],
+        ["Team", "Independent project"],
+        [
+          "Live site",
+          { label: "muhabalboa.com ↗", href: "https://muhabalboa.com" },
+        ],
       ],
       sections: [
         {
           kind: "section",
           label: "Problem",
-          title: "The brief asked for a dashboard",
+          title: "A fighter’s confidence without the usual gym clichés",
           body: [
-            "The institute runs soil and canopy sensors across eleven sites, streaming roughly 1.2 million readings a day. The existing tool drew every series it had — forty-one charts on one page — and took eleven seconds to become interactive.",
-            "Watching agronomists use it made the actual job obvious. Nobody was reading forty-one charts. They were scanning for the one line that had left its expected band, and the tool made that the hardest thing to see.",
+            "Combat-sports websites often reach for the same shorthand: fluorescent accents, anonymous athletes and promises shouted in all caps. Muha’s reputation was built differently — through time in the sport, direct coaching and a gym culture where the ego stays outside.",
+            "The experience therefore had to hold two audiences at once. It needed enough edge to feel credible to active fighters, yet enough warmth to make a complete beginner comfortable taking the first step. It also had to introduce Muha the trainer and Ghetto3D the team without reducing either one to a biography or a logo.",
           ],
         },
         {
           kind: "figure",
-          caption: "Deviation band — expected range against live reading",
-          variant: 3,
+          src: "/assets/work/muhabalboa/muhabalboa1.webp",
+          alt: "Muha Balboa homepage with oversized sand typography over boxing footage",
+          width: 2880,
+          height: 1622,
+          caption:
+            "Opening round — immediate identity, motion and a clear human presence",
         },
         {
           kind: "section",
           label: "Approach",
-          title: "Draw the deviation, not the data",
+          title: "Build the page like a training session",
           body: [
-            "The page now opens on a single band per site showing where each sensor sits relative to its expected range for the season. Anything inside the band is drawn quietly; anything outside is drawn in the accent and sorted to the top. The forty-one charts still exist, one click down, for when someone needs the underlying series.",
-            "Rendering moved from SVG to canvas with a decimation pass, so a full year of readings draws in one frame rather than producing forty thousand DOM nodes. Live updates arrive over a WebSocket and are batched to one repaint per animation frame — the sensors report far faster than a human can read.",
-            "Half the charts were deleted. That was the most useful commit in the project.",
+            "The one-page structure follows the rhythm of a round: setup, acceleration, recovery, repeat. Each section carries a single idea, expressed through short Croatian copy, oversized typography and documentary imagery from the gym. Visitors meet Muha, understand the Ghetto3D attitude, choose a training path and reach the contact point without leaving the flow.",
+            "Motion supplies tempo rather than decoration. The opening film establishes atmosphere; tickers and velocity text create momentum; masked reveals and a circular menu mark transitions; and the draggable gallery slows the pace long enough for the real training culture to come through.",
+          ],
+        },
+        {
+          kind: "mediaGroup",
+          caption:
+            "Choosing a round — direct service language instead of a conventional sales grid",
+          images: [
+            {
+              src: "/assets/work/muhabalboa/muhabalboa7.webp",
+              alt: "Muha Balboa training section headed What are we doing today",
+              width: 2880,
+              height: 1622,
+            },
+            {
+              src: "/assets/work/muhabalboa/muhabalboa6.webp",
+              alt: "Four Muha Balboa training options arranged as an editorial menu",
+              width: 2880,
+              height: 1622,
+            },
+          ],
+        },
+        {
+          kind: "palette",
+          label: "Colour system",
+          title: "Warm enough to invite. Strong enough to fight.",
+          body: "Sand and ink carry most of the experience, replacing sterile white and absolute black with a warmer, more tactile contrast. Ring Green grounds photography and long dark sections; Fight Red is held back for active moments, emphasis and the lines that need to land hardest. Warm Tan bridges the intro into the main page, keeping the system physical without imitating a literal boxing gym.",
+          colors: [
+            {
+              name: "Warm Sand",
+              hex: "#E1C7AC",
+              role: "Primary ground and light typography",
+            },
+            {
+              name: "Ink Black",
+              hex: "#1F1F1F",
+              role: "Display type, navigation and dark sections",
+            },
+            {
+              name: "Fight Red",
+              hex: "#C44536",
+              role: "Emphasis, progress and interaction",
+            },
+            {
+              name: "Ring Green",
+              hex: "#383E32",
+              role: "Secondary ground and image overlays",
+            },
+            {
+              name: "Warm Tan",
+              hex: "#CEA780",
+              role: "Intro and transitional surfaces",
+            },
+          ],
+          note: "Pure black and white are reserved for media masks, shadows and small icon details. The menu progress ring is normalized to the primary #C44536 red so the system keeps one intentional signal colour.",
+        },
+        {
+          kind: "mediaGroup",
+          tone: "dark",
+          caption:
+            "Ghetto3D — an attitude explained in words, then owned at full scale",
+          images: [
+            {
+              src: "/assets/work/muhabalboa/muhabalboa8.webp",
+              alt: "Ghetto3D story section with the statement It is not an address, it is an attitude",
+              width: 2880,
+              height: 1622,
+            },
+            {
+              src: "/assets/work/muhabalboa/muhabalboa9.webp",
+              alt: "Oversized Ghetto3D Boxing Team wordmark on an ink-black background",
+              width: 2880,
+              height: 1622,
+            },
+          ],
+        },
+        {
+          kind: "typography",
+          label: "Typography",
+          title: "Impact, then control",
+          body: "The typography works as a two-part rhythm. Pilat Condensed brings the compression and force of a fight poster; Inter Tight keeps the smaller voice precise, contemporary and easy to scan. A neutral system sans is used only inside the moving marquee, where clarity matters more than brand theatre.",
+          fonts: [
+            {
+              name: "Pilat Condensed",
+              styles: "Heavy / Bold",
+              role: "Oversized headlines, navigation, statements and calls to action",
+              sample: "ONE MORE ROUND",
+              voice: "display",
+            },
+            {
+              name: "Inter Tight",
+              styles: "Variable",
+              role: "Body copy, labels, metadata, controls and supporting text",
+              sample: "Technique. Focus. Timing.",
+              voice: "body",
+            },
+            {
+              name: "System sans",
+              styles: "Utility",
+              role: "The main scrolling marquee",
+              sample: "BOXING · FITNESS · HIIT",
+              voice: "utility",
+            },
+          ],
+        },
+        {
+          kind: "mediaGroup",
+          caption:
+            "Experience as proof — the coach, the work and the moments between rounds",
+          images: [
+            {
+              src: "/assets/work/muhabalboa/muhabalboa10.webp",
+              alt: "Muha Balboa portrait beside a statement about twenty years in combat sports",
+              width: 2880,
+              height: 1620,
+            },
+            {
+              src: "/assets/work/muhabalboa/muhabalboa5.webp",
+              alt: "Dark documentary training gallery with boxing and MMA photographs",
+              width: 2880,
+              height: 1622,
+            },
+          ],
+        },
+        {
+          kind: "section",
+          label: "Build",
+          title: "A cinematic surface with a lightweight core",
+          body: [
+            "Astro renders the essential story as resilient HTML, while focused interactive components take over only where the experience needs movement. GSAP and ScrollTrigger choreograph the hero, section reveals, menu transitions and horizontal moments without turning the page into one monolithic animation.",
+            "The interface keeps the same hierarchy on smaller screens instead of collapsing into a generic mobile layout. Type scales down, content reorders and the gallery becomes swipe-first, but the pace and visual confidence remain intact. Reduced-motion and keyboard-friendly controls keep the expressive layer from becoming a barrier.",
+          ],
+        },
+        {
+          kind: "mobileShowcase",
+          label: "Responsive direction",
+          title: "Same corner. Smaller canvas.",
+          caption:
+            "Training paths, documentary gallery and the final contact remain direct on mobile — without losing the oversized type or the visual rhythm.",
+          images: [
+            {
+              src: "/assets/work/muhabalboa/muhabalboa2.webp",
+              alt: "Mobile Muha Balboa training menu",
+              width: 780,
+              height: 1688,
+            },
+            {
+              src: "/assets/work/muhabalboa/muhabalboa3.webp",
+              alt: "Mobile Muha Balboa documentary gallery",
+              width: 780,
+              height: 1688,
+            },
+            {
+              src: "/assets/work/muhabalboa/muhabalboa4.webp",
+              alt: "Mobile Muha Balboa footer and contact area",
+              width: 780,
+              height: 1688,
+            },
           ],
         },
         {
           kind: "quote",
-          text: "They asked for a dashboard. What they needed was for one specific line to become impossible to miss.",
+          text: "The site needed to hit hard without ever making a beginner feel small.",
           attrib: "Marko Malec",
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/muhabalboa/muhabalboa11.webp",
+          alt: "Muha Balboa contact section inviting visitors to message Ghetto3D",
+          width: 2880,
+          height: 1620,
+          caption:
+            "The last round becomes the first step — one clear invitation to get in touch",
         },
         {
           kind: "section",
           label: "Outcome",
-          title: "Ten seconds to the anomaly",
+          title: "A site that behaves like the coach it represents",
           body: [
-            "Time-to-interactive dropped from 11s to 1.3s, and in supervised testing agronomists identified the seeded anomaly in a median of 8 seconds against 47 seconds on the previous tool.",
-            "1.2 million points a day now render at 60fps on the institute's five-year-old laptops, which was the real hardware constraint all along.",
+            "The finished experience is direct, demanding and approachable in equal measure. Four training paths turn a broad offer into clear starting points, while the 12-part gallery gives the claims a documentary backbone instead of relying on polished campaign imagery alone.",
+            "Most importantly, the final call to action does not overcomplicate the relationship. Visitors are invited to send a message, explain what they want to train and choose the right tempo together — the same personal approach the site establishes from its first frame.",
           ],
         },
       ],
       results: [
-        ["Time to interactive", "11s → 1.3s"],
-        ["Anomaly spotted in", "47s → 8s (median)"],
-        ["Points/day", "1.2M at 60fps"],
-        ["Charts removed", "21 of 41"],
+        ["Experience", "One continuous story"],
+        ["Training paths", "4 clear entries"],
+        ["Gallery", "12 training moments"],
+        ["Delivery", "Design + development"],
       ],
     },
     index: "04",
-    title: "Tellus",
-    discipline: "Climate Dashboard",
-    year: "2024",
-    role: "Front-End & Data Viz",
-    tint: "#2C6E49",
+    title: "Muha Balboa",
+    discipline: "Brand Website",
+    year: "2026",
+    role: "Design & Development",
+    tint: "#C44536",
+    url: "https://muhabalboa.com",
+    cover: {
+      src: "/assets/work/muhabalboa/muhabalboa10.webp",
+      position: "left center",
+      width: 2880,
+      height: 1620,
+    },
     summary:
-      "A sensor network across eleven agricultural sites streaming 1.2 million readings a day. The brief asked for a dashboard; what the agronomists actually needed was to notice an anomaly within ten seconds of opening the page. We designed for that, and cut the chart count by half.",
+      "A cinematic one-page identity for Muha Balboa and Ghetto3D Boxing Team — balancing the credibility of twenty years in combat sports with an invitation that feels equally open to beginners, recreational athletes and active fighters.",
     facts: [
-      ["Client", "Agricultural research institute"],
-      ["Scope", "Data visualisation, streaming architecture, alerts"],
-      ["Result", "1.2M points/day rendered at 60fps"],
-      ["Team", "Solo front-end, three months"],
+      ["Client", "Muha Balboa / Ghetto3D Boxing Team"],
+      ["Scope", "Creative direction, UX/UI, motion and development"],
+      ["Audience", "Beginners, recreational athletes and fighters"],
+      ["Format", "Responsive one-page brand experience"],
     ],
-    stack: ["React", "D3", "WebSockets", "Canvas", "Vite"],
+    stack: ["Astro 5", "React", "Tailwind CSS", "GSAP", "Vercel"],
+  },
+  {
+    id: "prisma",
+    slug: "prisma",
+    caseStudy: {
+      lead: "Prisma is the studio face of my independent practice: a site that has to explain websites, software and AI work to people who just want their problem solved. Its idea is in the name — complexity goes in, clarity comes out.",
+      meta: [
+        ["Client", "Self-initiated"],
+        ["Role", "Creative direction, design & development"],
+        ["Timeline", "2026"],
+        ["Team", "Independent project"],
+        [
+          "Live site",
+          {
+            label: "prisma.markomalec.com ↗",
+            href: "https://prisma.markomalec.com",
+          },
+        ],
+      ],
+      sections: [
+        {
+          kind: "section",
+          label: "Challenge",
+          title: "Sell clarity without sounding technical",
+          body: [
+            "Clients of an independent developer rarely shop for a framework. They want a booking flow that works, a shop that loads, an assistant that answers. The site had to describe full-stack and AI work in their language, and make it obvious that the person they talk to is the person who builds it.",
+          ],
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/prisma/prisma-hero.webp",
+          alt: "Prisma homepage with the headline “Complexity, made clear.” beside a glass prism splitting a beam of light into a spectrum",
+          width: 2880,
+          height: 1800,
+          aspect: "8 / 5",
+          caption:
+            "One image carries the whole positioning: white light in, a readable spectrum out.",
+        },
+        {
+          kind: "section",
+          label: "Direction",
+          title: "Optics as the design system",
+          body: [
+            "The prism sets every detail: a spectrum ruler in the hero, rainbow underlines for the active link, refraction studies beside the services, and a light and dark theme that both keep the beam legible. The type stays calm so the light can do the talking.",
+            "Work is shown as large image cards that open into short case notes, so a visitor can scan four projects in one screen and go deeper only where it is relevant to them.",
+          ],
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/prisma/prisma-work.webp",
+          alt: "Prisma Selected work section with large BeBest Energy and Sloth project cards in a staggered two-column grid",
+          width: 2880,
+          height: 1800,
+          aspect: "8 / 5",
+          caption:
+            "Selected work as a staggered grid of image cards, each one a door to a short case note.",
+        },
+      ],
+      results: [
+        ["Experience", "One page, five chapters"],
+        ["Themes", "Light + dark"],
+        ["Contact", "Direct form to the builder"],
+        ["Delivery", "Design + development"],
+      ],
+    },
+    index: "05",
+    title: "Prisma",
+    discipline: "Studio Website",
+    year: "2026",
+    role: "Creative Direction & Build",
+    tint: "#6C5CE7",
+    url: "https://prisma.markomalec.com",
+    cover: {
+      src: "/assets/work/prisma/prisma-hero.webp",
+      position: "70% center",
+      width: 2880,
+      height: 1800,
+    },
+    summary:
+      "The site for Prisma, Marko Malec’s independent development practice — an optics-led identity that explains websites, software and AI solutions in plain language, built in Next.js with GSAP and Three.js.",
+    facts: [
+      ["Client", "Self-initiated"],
+      ["Scope", "Creative direction, design, development"],
+      ["Focus", "Positioning, interactive light effects, theming"],
+      ["Team", "Independent design and build"],
+    ],
+    stack: ["Next.js", "React 19", "Tailwind CSS", "GSAP", "Three.js"],
   },
   {
     id: "portfolio",
@@ -1082,7 +1221,7 @@ export const projects: Project[] = [
         ["Delivery", "Design + development"],
       ],
     },
-    index: "05",
+    index: "06",
     title: "Portfolio",
     discipline: "Personal Portfolio",
     year: "2026",
@@ -1104,8 +1243,8 @@ export const projects: Project[] = [
       ["Team", "Independent design and build"],
     ],
     stack: [
+      "Next.js 15",
       "React 19",
-      "Vite 8",
       "Tailwind CSS 4",
       "GSAP",
       "Lenis",
@@ -1186,5 +1325,5 @@ export const social: SocialLink[] = [
 
 export const colophon: Colophon = {
   typefaces: "Archivo (variable), Instrument Serif, JetBrains Mono",
-  built: "React 19 · Vite 7 · Lenis",
+  built: "Next.js 15 · React 19 · Lenis",
 };

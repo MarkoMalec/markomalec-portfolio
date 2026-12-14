@@ -23,6 +23,7 @@ import Footer from "~/sections/Footer";
 function labelFor(href: string) {
   const path = href.split("#")[0] ?? "/";
   if (path === "/" || path === "") return "Index";
+  if (path === "/work") return "Work";
   const slug = path.replace(/^\/work\//, "").replace(/\/$/, "");
   return (
     projects.find((project) => project.slug === slug)?.title ?? "Marko Malec"

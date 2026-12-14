@@ -183,15 +183,78 @@ function projectStructuredData(
           {
             "@type": "ListItem",
             position: 1,
-            name: "Selected work",
-            item: `${SITE_URL}/#work`,
+            name: "Home",
+            item: `${SITE_URL}/`,
           },
           {
             "@type": "ListItem",
             position: 2,
+            name: "Work",
+            item: `${SITE_URL}/work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
             name: project.title,
             item: pageUrl,
           },
+        ],
+      },
+    ],
+  };
+}
+
+function projectsStructuredData(pageUrl: string, description: string) {
+  const person = personSchema();
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      person,
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: "Projects by Marko Malec",
+        description,
+        inLanguage: "en",
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": person["@id"] },
+        breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+        mainEntity: { "@id": `${pageUrl}#list` },
+      },
+      {
+        "@type": "ItemList",
+        "@id": `${pageUrl}#list`,
+        numberOfItems: projects.length,
+        itemListElement: projects.map((project, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          item: {
+            "@type": "CreativeWork",
+            "@id": `${SITE_URL}/work/${project.slug}#case-study`,
+            url: `${SITE_URL}/work/${project.slug}`,
+            name: project.title,
+            description: project.summary,
+            genre: project.discipline,
+            dateCreated: String(project.year),
+            keywords: project.stack.join(", "),
+            creator: { "@id": person["@id"] },
+            ...(project.cover ? { image: absoluteUrl(project.cover.src) } : {}),
+            ...(project.url ? { sameAs: project.url } : {}),
+          },
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: `${SITE_URL}/`,
+          },
+          { "@type": "ListItem", position: 2, name: "Work", item: pageUrl },
         ],
       },
     ],
@@ -217,6 +280,27 @@ export function getSeo(pathname = "/"): Seo {
       imageHeight: image.height,
       imageAlt: image.alt,
       structuredData: homeStructuredData(),
+      valid: true,
+    };
+  }
+
+  if (path === "/work") {
+    const image = projectImage(projects[0]!);
+    const canonical = `${SITE_URL}${path}`;
+    const description =
+      "Case studies by Marko Malec, web developer in Zagreb: brand websites, e-commerce, a booking platform and an AI SaaS product, designed and built end to end.";
+    return {
+      path,
+      title: "Work — All Projects & Case Studies | Marko Malec",
+      description,
+      canonical,
+      robots: "index, follow, max-image-preview:large",
+      type: "website",
+      image: absoluteUrl(image.src),
+      imageWidth: image.width,
+      imageHeight: image.height,
+      imageAlt: image.alt,
+      structuredData: projectsStructuredData(canonical, description),
       valid: true,
     };
   }
@@ -306,5 +390,5 @@ export function toMetadata(seo: Seo): Metadata {
 }
 
 export function getIndexableRoutes() {
-  return ["/", ...projects.map((project) => `/work/${project.slug}`)];
+  return ["/", "/work", ...projects.map((project) => `/work/${project.slug}`)];
 }
