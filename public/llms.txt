@@ -9,8 +9,8 @@
 - [BeBest Energy case study](https://markomalec.com/work/bebest-energy)
 - [SmartSite Assistant case study](https://markomalec.com/work/smartsite-assistant): white-label AI assistant SaaS for agencies (live: https://smartsiteassistant.com)
 - [Sloth case study](https://markomalec.com/work/sloth): booking platform for salons, barbers and studios in Croatia (live: https://sloth.hr)
+- [Prisma case study](https://markomalec.com/work/prisma): site for Prisma, Marko's own web studio (live: https://prisma.markomalec.com)
 - [Muha Balboa case study](https://markomalec.com/work/muha-balboa)
-- [Prisma case study](https://markomalec.com/work/prisma): site for Marko's independent development practice (live: https://prisma.markomalec.com)
 - [Portfolio case study](https://markomalec.com/work/portfolio)
 
 ## Contact

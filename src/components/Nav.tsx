@@ -322,6 +322,7 @@ export default function Nav() {
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? "Close menu" : "Open menu"}
           onClick={toggleMenu}
+          data-cursor="link"
         >
           <span className="h-[1em] overflow-hidden" aria-hidden="true">
             <span

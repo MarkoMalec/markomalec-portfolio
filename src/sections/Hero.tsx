@@ -63,11 +63,24 @@ export default function Hero() {
         className={`hero__top gap-s7 mobile:gap-s6 mobile:pb-s7 short-screen:gap-s5 flex flex-col justify-center ${state}`}
       >
         <p
-          className={`gap-s4 font-site-mono text-site-micro tracking-site-caps text-tertiary-ink wdth-reset before:bg-minium mobile:ml-0 mobile:gap-s3 mobile:tracking-[0.08em] mobile:before:w-6 mobile:before:flex-none ml-[clamp(0px,8.33vw,9rem)] flex [transform:translateY(28px)] items-center leading-none font-normal uppercase opacity-0 before:h-px before:w-[clamp(2rem,6vw,6rem)] before:origin-left before:content-[''] [&.is-revealed]:[transform:none] [&.is-revealed]:opacity-100 [&.is-revealed]:[transition:opacity_var(--dur-slow)_var(--ease-out-expo)_260ms,transform_var(--dur-slow)_var(--ease-out-expo)_260ms] ${state}`}
+          className={`gap-x-s4 gap-y-s3 font-site-mono text-site-micro tracking-site-caps text-tertiary-ink wdth-reset before:bg-minium mobile:ml-0 mobile:gap-s3 mobile:tracking-[0.08em] mobile:before:w-6 mobile:before:flex-none ml-[clamp(0px,8.33vw,9rem)] flex [transform:translateY(28px)] flex-wrap items-center leading-none font-normal uppercase opacity-0 before:h-px before:w-[clamp(2rem,6vw,6rem)] before:origin-left before:content-[''] [&.is-revealed]:[transform:none] [&.is-revealed]:opacity-100 [&.is-revealed]:[transition:opacity_var(--dur-slow)_var(--ease-out-expo)_260ms,transform_var(--dur-slow)_var(--ease-out-expo)_260ms] ${state}`}
         >
           <span>{identity.role}</span>
           <span aria-hidden="true">/</span>
           <span>Since {identity.since}</span>
+          <span aria-hidden="true">/</span>
+          <span>
+            Owner of{" "}
+            <a
+              className="text-ink hover:text-minium transition-colors duration-[var(--dur-base)]"
+              href={identity.studio.href}
+              target="_blank"
+              rel="noreferrer"
+              data-cursor="link"
+            >
+              {identity.studio.label} ↗
+            </a>
+          </span>
         </p>
 
         <h1

@@ -60,7 +60,21 @@ export default function About() {
                     <RevealText delay={0.165}>{term}</RevealText>
                   </span>
                   <span className="text-primary-ink tracking-normal normal-case">
-                    <RevealText delay={0.165}>{value}</RevealText>
+                    <RevealText delay={0.165}>
+                      {typeof value === "object" ? (
+                        <a
+                          className="ease-site-out-quart hover:text-minium focus-visible:text-minium border-b border-current transition-colors duration-[var(--dur-base)]"
+                          href={value.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          data-cursor="link"
+                        >
+                          {value.label}
+                        </a>
+                      ) : (
+                        value
+                      )}
+                    </RevealText>
                   </span>
                 </li>
               ))}

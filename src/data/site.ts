@@ -16,6 +16,8 @@ export type Identity = {
   email: string;
   available: string;
   since: number;
+  /** Own business, linked from the hero eyebrow. */
+  studio: { label: string; href: string };
 };
 
 export type NavItem = { label: string; href: string };
@@ -155,7 +157,7 @@ export type Capability = { num: string; title: string; body: string };
 
 export type About = {
   paragraphs: string[];
-  now: ReadonlyArray<readonly [string, string]>;
+  now: ReadonlyArray<readonly [string, MetaValue]>;
 };
 
 export type SocialLink = { label: string; href: string; handle: string };
@@ -173,6 +175,11 @@ export const identity: Identity = {
   email: "info@markomalec.com",
   available: "Available for work — Q1 2027",
   since: 2019,
+  // "a web studio" keeps it from reading as the Prisma ORM.
+  studio: {
+    label: "Prisma, a web studio",
+    href: "https://prisma.markomalec.com",
+  },
 };
 
 export const nav: NavItem[] = [
@@ -692,6 +699,163 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: "prisma",
+    slug: "prisma",
+    caseStudy: {
+      lead: "Prisma is the studio face of my independent practice: a site that has to explain websites, software and AI work to people who just want their problem solved. Its idea is in the name — complexity goes in, clarity comes out.",
+      meta: [
+        ["Client", "Self-initiated"],
+        ["Role", "Creative direction, design & development"],
+        ["Timeline", "2026"],
+        ["Team", "Independent project"],
+        [
+          "Live site",
+          {
+            label: "prisma.markomalec.com ↗",
+            href: "https://prisma.markomalec.com",
+          },
+        ],
+      ],
+      sections: [
+        {
+          kind: "section",
+          label: "Challenge",
+          title: "Sell clarity without sounding technical",
+          body: [
+            "Clients of an independent developer rarely shop for a framework. They want a booking flow that works, a shop that loads, an assistant that answers. The site had to describe full-stack and AI work in their language, and make it obvious that the person they talk to is the person who builds it.",
+          ],
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/prisma/prisma-hero.webp",
+          alt: "Prisma homepage with the headline “Complexity, made clear.” beside a glass prism splitting a beam of light into a spectrum",
+          width: 2880,
+          height: 1800,
+          aspect: "8 / 5",
+          caption:
+            "One image carries the whole positioning: white light in, a readable spectrum out.",
+        },
+        {
+          kind: "section",
+          label: "Direction",
+          title: "Optics as the design system",
+          body: [
+            "The prism sets every detail: a spectrum ruler in the hero, rainbow underlines for the active link, refraction studies beside the services, and a light and dark theme that both keep the beam legible. The type stays calm so the light can do the talking.",
+            "Work is shown as large image cards that open into short case notes, so a visitor can scan four projects in one screen and go deeper only where it is relevant to them.",
+          ],
+        },
+        {
+          kind: "palette",
+          label: "Colour system",
+          title: "Neutral ground, one full spectrum",
+          body: "The surfaces stay neutral so the only real colour is the light itself. Warm paper and ink set the day theme, a near-black night carries the dark one, and the spectrum appears only where light is split: the logo, the active link, the hero ruler and the refraction studies.",
+          colors: [
+            {
+              name: "Paper",
+              hex: "#F6F3ED",
+              role: "Light-theme ground",
+            },
+            {
+              name: "Ink",
+              hex: "#191816",
+              role: "Light-theme type and rules",
+            },
+            {
+              name: "Night",
+              hex: "#09090B",
+              role: "Dark-theme ground and the hero stage",
+            },
+            {
+              name: "Spectrum Red",
+              hex: "#FF5146",
+              role: "Start of the spectrum gradient",
+            },
+            {
+              name: "Spectrum Green",
+              hex: "#4EE68D",
+              role: "Middle of the spectrum gradient",
+            },
+            {
+              name: "Spectrum Violet",
+              hex: "#AF60FF",
+              role: "End of the spectrum gradient",
+            },
+          ],
+          note: "The full gradient runs in seven stops, #FF5146 → #FFAE38 → #FBE459 → #4EE68D → #55D8FF → #556AFF → #AF60FF, and is only used where light is visibly split.",
+        },
+        {
+          kind: "figure",
+          src: "/assets/work/prisma/prisma-work.webp",
+          alt: "Prisma Selected work section with large BeBest Energy and Sloth project cards in a staggered two-column grid",
+          width: 2880,
+          height: 1800,
+          aspect: "8 / 5",
+          caption:
+            "Selected work as a staggered grid of image cards, each one a door to a short case note.",
+        },
+        {
+          kind: "typography",
+          label: "Typography",
+          title: "A calm voice and a precise one",
+          body: "Two cuts of one family keep the site quiet enough for the light effects to carry the drama. Geist Sans sets the headlines and body at large, tightly tracked sizes; Geist Mono takes the labels, figure numbers and spectrum readouts, giving the optics theme the feel of a lab instrument.",
+          fonts: [
+            {
+              name: "Geist Sans",
+              styles: "Variable",
+              role: "Headlines, navigation, body copy and calls to action",
+              sample: "Complexity, made clear.",
+              voice: "body",
+            },
+            {
+              name: "Geist Mono",
+              styles: "Regular",
+              role: "Eyebrows, figure labels, the spectrum ruler and small metadata",
+              sample: "Fig. 02 / Refraction",
+              voice: "interface",
+            },
+          ],
+        },
+        {
+          kind: "section",
+          label: "Build",
+          title: "Light that holds up in production",
+          body: [
+            "The site runs on Next.js and React 19 with Tailwind CSS. The glass prism in the hero is a real-time Three.js scene, and GSAP drives the scroll choreography between chapters.",
+            "A light and dark switch and an opt-in sound toggle sit in the header. Both themes have their own grounds and keep the beam readable.",
+          ],
+        },
+      ],
+      results: [
+        ["Experience", "One page, five chapters"],
+        ["Themes", "Light + dark"],
+        ["Contact", "Direct form to the builder"],
+        ["Delivery", "Design + development"],
+      ],
+    },
+    index: "04",
+    title: "Prisma",
+    discipline: "Studio Website",
+    year: "2026",
+    role: "Creative Direction & Build",
+    tint: "#6C5CE7",
+    url: "https://prisma.markomalec.com",
+    cover: {
+      src: "/assets/work/prisma/prisma-hero.webp",
+      position: "70% center",
+      width: 2880,
+      height: 1800,
+    },
+    summary:
+      "The site for Prisma, Marko Malec’s independent development practice — an optics-led identity that explains websites, software and AI solutions in plain language, built in Next.js with GSAP and Three.js.",
+    facts: [
+      ["Client", "Self-initiated"],
+      ["Scope", "Creative direction, design, development"],
+      ["Focus", "Positioning, interactive light effects, theming"],
+      ["Team", "Independent design and build"],
+    ],
+    stack: ["Next.js", "React 19", "Tailwind CSS", "GSAP", "Three.js"],
+  },
+  {
     id: "muha-balboa",
     slug: "muha-balboa",
     caseStudy: {
@@ -922,7 +1086,7 @@ export const projects: Project[] = [
         ["Delivery", "Design + development"],
       ],
     },
-    index: "04",
+    index: "05",
     title: "Muha Balboa",
     discipline: "Brand Website",
     year: "2026",
@@ -944,93 +1108,6 @@ export const projects: Project[] = [
       ["Format", "Responsive one-page brand experience"],
     ],
     stack: ["Astro 5", "React", "Tailwind CSS", "GSAP", "Vercel"],
-  },
-  {
-    id: "prisma",
-    slug: "prisma",
-    caseStudy: {
-      lead: "Prisma is the studio face of my independent practice: a site that has to explain websites, software and AI work to people who just want their problem solved. Its idea is in the name — complexity goes in, clarity comes out.",
-      meta: [
-        ["Client", "Self-initiated"],
-        ["Role", "Creative direction, design & development"],
-        ["Timeline", "2026"],
-        ["Team", "Independent project"],
-        [
-          "Live site",
-          {
-            label: "prisma.markomalec.com ↗",
-            href: "https://prisma.markomalec.com",
-          },
-        ],
-      ],
-      sections: [
-        {
-          kind: "section",
-          label: "Challenge",
-          title: "Sell clarity without sounding technical",
-          body: [
-            "Clients of an independent developer rarely shop for a framework. They want a booking flow that works, a shop that loads, an assistant that answers. The site had to describe full-stack and AI work in their language, and make it obvious that the person they talk to is the person who builds it.",
-          ],
-        },
-        {
-          kind: "figure",
-          src: "/assets/work/prisma/prisma-hero.webp",
-          alt: "Prisma homepage with the headline “Complexity, made clear.” beside a glass prism splitting a beam of light into a spectrum",
-          width: 2880,
-          height: 1800,
-          aspect: "8 / 5",
-          caption:
-            "One image carries the whole positioning: white light in, a readable spectrum out.",
-        },
-        {
-          kind: "section",
-          label: "Direction",
-          title: "Optics as the design system",
-          body: [
-            "The prism sets every detail: a spectrum ruler in the hero, rainbow underlines for the active link, refraction studies beside the services, and a light and dark theme that both keep the beam legible. The type stays calm so the light can do the talking.",
-            "Work is shown as large image cards that open into short case notes, so a visitor can scan four projects in one screen and go deeper only where it is relevant to them.",
-          ],
-        },
-        {
-          kind: "figure",
-          src: "/assets/work/prisma/prisma-work.webp",
-          alt: "Prisma Selected work section with large BeBest Energy and Sloth project cards in a staggered two-column grid",
-          width: 2880,
-          height: 1800,
-          aspect: "8 / 5",
-          caption:
-            "Selected work as a staggered grid of image cards, each one a door to a short case note.",
-        },
-      ],
-      results: [
-        ["Experience", "One page, five chapters"],
-        ["Themes", "Light + dark"],
-        ["Contact", "Direct form to the builder"],
-        ["Delivery", "Design + development"],
-      ],
-    },
-    index: "05",
-    title: "Prisma",
-    discipline: "Studio Website",
-    year: "2026",
-    role: "Creative Direction & Build",
-    tint: "#6C5CE7",
-    url: "https://prisma.markomalec.com",
-    cover: {
-      src: "/assets/work/prisma/prisma-hero.webp",
-      position: "70% center",
-      width: 2880,
-      height: 1800,
-    },
-    summary:
-      "The site for Prisma, Marko Malec’s independent development practice — an optics-led identity that explains websites, software and AI solutions in plain language, built in Next.js with GSAP and Three.js.",
-    facts: [
-      ["Client", "Self-initiated"],
-      ["Scope", "Creative direction, design, development"],
-      ["Focus", "Positioning, interactive light effects, theming"],
-      ["Team", "Independent design and build"],
-    ],
-    stack: ["Next.js", "React 19", "Tailwind CSS", "GSAP", "Three.js"],
   },
   {
     id: "portfolio",
@@ -1294,7 +1371,13 @@ export const about: About = {
     "I like briefs with a real constraint in them — a museum tablet from 2014, an editor who ships at midnight, a warehouse with no signal. Constraints are where the interesting decisions live.",
   ],
   now: [
-    ["Currently", "Full stack, Saleswizard"],
+    [
+      "Currently",
+      {
+        label: "Running Prisma, my web studio ↗",
+        href: "https://prisma.markomalec.com",
+      },
+    ],
     ["Learning", "Rust, slowly and badly"],
     ["Off screen", "film, photography, RC"],
   ],

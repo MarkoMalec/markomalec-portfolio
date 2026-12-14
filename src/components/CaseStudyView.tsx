@@ -517,6 +517,65 @@ export default function CaseStudyView({ slug }: { slug: string }) {
           </TransitionLink>
         </div>
       </nav>
+
+      {project.url && (
+        <aside
+          className={`text-paper ease-site-out-expo bg-ink/92 fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-1/2 z-[calc(var(--z-nav)-2)] grid w-[min(calc(100vw-2rem),36rem)] -translate-x-1/2 translate-y-[150%] grid-cols-[auto_minmax(0,1fr)_auto] items-stretch gap-[0.9rem] border border-white/10 p-[0.4rem] opacity-0 shadow-[0_24px_60px_-12px_rgba(0,0,0,0.45)] backdrop-blur-xl transition-[translate,opacity] delay-[1200ms] duration-[var(--dur-slow)] before:pointer-events-none before:absolute before:inset-x-0 before:-top-px before:h-px before:bg-[linear-gradient(90deg,transparent,var(--tint)_50%,transparent)] before:content-[''] [&.is-revealed]:translate-y-0 [&.is-revealed]:opacity-100 ${state}`}
+          style={{ "--tint": project.tint } as CSSProperties}
+          aria-label="Live site"
+        >
+          <span
+            className="mobile:hidden relative aspect-square w-[3.25rem] overflow-hidden"
+            style={{ backgroundColor: project.tint }}
+            aria-hidden="true"
+          >
+            {project.cover && (
+              <Image
+                className="h-full w-full object-cover"
+                src={project.cover.src}
+                alt=""
+                width={104}
+                height={104}
+                style={{ objectPosition: project.cover.position }}
+              />
+            )}
+          </span>
+          <span className="mobile:pl-[0.6rem] grid min-w-0 content-center gap-[0.45rem]">
+            <span className="font-site-mono text-site-micro tracking-site-caps wdth-reset inline-flex items-center gap-[0.55rem] leading-none font-normal text-white/50 uppercase">
+              <span
+                className="after:animate-status-pulse relative size-[6px] flex-none rounded-full after:absolute after:inset-0 after:rounded-full after:bg-[inherit] after:content-['']"
+                style={{ backgroundColor: project.tint }}
+                aria-hidden="true"
+              />
+              Live site
+            </span>
+            <span className="truncate text-[0.95rem] leading-none font-medium tracking-[-0.01em]">
+              {new URL(project.url).host}
+            </span>
+          </span>
+          <a
+            className="group bg-paper text-ink font-site-mono text-site-micro tracking-site-caps wdth-reset before:bg-minium before:ease-site-out-expo hover:text-paper focus-visible:text-paper relative isolate inline-flex items-center gap-[0.7rem] overflow-hidden px-[1.4rem] leading-none font-normal whitespace-nowrap uppercase transition-colors duration-[var(--dur-base)] before:absolute before:inset-0 before:z-[-1] before:origin-bottom before:scale-y-0 before:transition-transform before:duration-[var(--dur-slow)] before:content-[''] hover:before:origin-top hover:before:scale-y-100 focus-visible:before:origin-top focus-visible:before:scale-y-100"
+            href={project.url}
+            target="_blank"
+            rel="noreferrer"
+            data-cursor="link"
+            data-cursor-stick
+          >
+            Visit site
+            <span
+              className="relative block size-[1em] overflow-hidden"
+              aria-hidden="true"
+            >
+              <span className="ease-site-out-expo absolute inset-0 grid place-items-center transition-transform duration-[var(--dur-slow)] group-hover:translate-x-full group-hover:-translate-y-full">
+                ↗
+              </span>
+              <span className="ease-site-out-expo absolute inset-0 grid -translate-x-full translate-y-full place-items-center transition-transform duration-[var(--dur-slow)] group-hover:translate-0">
+                ↗
+              </span>
+            </span>
+          </a>
+        </aside>
+      )}
     </article>
   );
 }
